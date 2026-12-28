@@ -200,7 +200,7 @@ test('a saved bill cannot smuggle CSS out of the avatar colour slot', async () =
   const avatar = doc.querySelector('#peopleChips .avatar');
   assert.ok(avatar, 'the person is still listed');
   assert.equal(avatar.getAttribute('style').includes('onmouseover'), false, 'no event handler in a style attribute');
-  assert.equal(avatar.getAttribute('style').includes('#e7b72e'), true, 'the brand colour is used instead');
+  assert.equal(avatar.getAttribute('style').includes('#133e62'), true, 'the brand colour is used instead');
   assert.equal(app.window.__pwned, undefined);
   assert.deepEqual(app.errors, []);
 });

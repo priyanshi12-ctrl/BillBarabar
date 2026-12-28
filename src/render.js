@@ -11,7 +11,7 @@ export function escapeHtml(s) {
 
 // Every avatar colour ends up inside a style attribute, and a saved bill is data that came from
 // somewhere else once. Only a plain hex colour is allowed through; anything else falls back.
-export function safeColor(c, fallback = '#e7b72e') {
+export function safeColor(c, fallback = '#133e62') {
   return typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(c.trim()) ? c.trim() : fallback;
 }
 

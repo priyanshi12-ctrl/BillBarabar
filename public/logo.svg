@@ -1,6 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 71" role="img" aria-label="BillBarabar">
-  <!-- BillBarabar mark: a torn receipt and two coral bars. Rebuilt as vectors from the brand PNGs. -->
-  <path d="M12 11a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v29l-6.667-6-6.667 6-6.666-6-6.667 6-6.667-6-6.666 6z" fill="#12766e"/>
-  <rect x="12" y="46" width="40" height="7.5" rx="3.75" fill="#fe6b5f"/>
-  <rect x="12" y="59.5" width="40" height="7.5" rx="3.75" fill="#fe6b5f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 312" width="290" height="312" role="img" aria-label="BillBarabar">
+  <title>BillBarabar</title>
+  <defs>
+    <linearGradient id="bbMark" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#82bad0"/>
+      <stop offset=".42" stop-color="#4f8fae"/>
+      <stop offset="1" stop-color="#2b5f82"/>
+    </linearGradient>
+    <linearGradient id="bbFold" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#6ba4bf"/>
+      <stop offset="1" stop-color="#336e91"/>
+    </linearGradient>
+  </defs>
+  <path fill="none" stroke="url(#bbMark)" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"
+        d="M16.5 17h185a71 71 0 0 1 49.5 122c7 13 7 27 0 40a68.25 68.25 0 0 1-46.75 116.5H16.5"/>
+  <path fill="none" stroke="url(#bbMark)" stroke-width="33" stroke-linecap="round" d="M16.5 17v278.5"/>
+  <rect x="79" y="114" width="118" height="31" rx="15.5" fill="url(#bbMark)"/>
+  <rect x="79" y="170" width="118" height="31" rx="15.5" fill="url(#bbMark)"/>
+  <path fill="url(#bbFold)" d="M58 1.5H10a8.5 8.5 0 0 0-8.5 8.5v48.5Z"/>
+  <path fill="none" stroke="#275b7b" stroke-opacity=".3" stroke-width="3.5" stroke-linecap="round" d="M4 55.5 55.5 4"/>
 </svg>

@@ -1,12 +1,15 @@
 {
   "name": "BillBarabar",
   "short_name": "BillBarabar",
-  "description": "Split any bill by photo, text or voice. Hinglish bill splitter with UPI links.",
+  "description": "Split any bill by photo, text or voice. Item-wise shares, UPI links and QR codes, all in the browser.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0c08",
-  "theme_color": "#e7b72e",
+  "background_color": "#e9f1f6",
+  "theme_color": "#133e62",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ]
 }

@@ -1,57 +1,63 @@
-/* BillBarabar, editorial utility.
-   Paper surface, ink text, slate hairlines, one terracotta accent. No gradients, no blur, no glow.
-   Built at 360 px and widened; every number is tabular so a column of rupees lines up. */
+/* BillBarabar, a bill splitter for the browser.
+   Off-white paper, navy ink, two decorative blues, one rounded geometric family.
+   No gradients, no blur, no glow. Built at 360 px and widened; every number is tabular so a
+   column of rupees lines up. */
 
 :root {
   color-scheme: light;
 
   /* paper + ink */
-  --paper: #faf9f4;
-  --paper-2: #f1efe6;
+  --paper: #f7f9fb;
+  --paper-2: #edf2f6;
   --card: #ffffff;
-  --ink: #0b1f1e;
-  --ink-soft: #3d5350;
-  --ink-faint: #6a7d79;
+  --ink: #133e62;
+  --ink-soft: #3f6482;
+  --ink-faint: #566f86;
 
-  /* muted slate hairlines */
-  --line: #dbe0d6;
-  --line-2: #c3cabc;
+  /* hairlines */
+  --line: #dbe4ec;
+  --line-2: #c3d2de;
 
-  /* one restrained accent: terracotta */
-  --accent: #12766e;
-  --accent-deep: #0d5a54;
+  /* navy: buttons, and text that has to be read. White on #133e62 is 11.1:1 */
+  --accent: #133e62;
+  --accent-deep: #0e2e49;
   --accent-ink: #ffffff;
-  --accent-text: #0f635c;
-  --accent-soft: rgba(18, 118, 110, .08);
-  --accent-ring: rgba(18, 118, 110, .34);
-  /* coral: the second voice. Never a button, always a mark, the torn edge, a total, a highlight */
-  --coral: #fe6b5f;
-  --coral-deep: #e4554a;
-  --coral-soft: rgba(254, 107, 95, .13);
-  /* the receipt in the logo is teal on paper, cream on ink */
-  --logo-body: #12766e;
+  --accent-text: #2b5f82;
+  --accent-soft: rgba(73, 134, 167, .10);
+  --accent-ring: rgba(43, 95, 130, .35);
+
+  /* the two decorative blues. Never body text: #4986a7 is 3.8:1 and #6eacc9 is 2.5:1 on paper */
+  --accent-2: #4986a7;
+  --accent-2-deep: #3c7291;
+  --accent-2-soft: rgba(73, 134, 167, .14);
+  --accent-3: #6eacc9;
+
+  /* the mark: the B and its folded corner */
+  --logo-body: #133e62;
+  --logo-fold: #6eacc9;
 
   /* status, kept quiet */
-  --green: #12766e;
-  --green-soft: rgba(18, 118, 110, .10);
-  --red: #b3352a;
-  --red-soft: rgba(179, 53, 42, .09);
+  --green: #157a63;
+  --green-soft: rgba(21, 122, 99, .10);
+  --red: #b23a2e;
+  --red-soft: rgba(178, 58, 46, .09);
   --amber: #8a6a1f;
   --amber-soft: rgba(138, 106, 31, .10);
 
-  /* corners: square-ish on purpose. A receipt is not a bubble. */
+  /* corners, square-ish on purpose */
   --radius: 10px;
   --radius-sm: 6px;
-  --shadow: 0 1px 2px rgba(11, 31, 30, .05);
+  --shadow: 0 1px 2px rgba(19, 62, 98, .06);
   --ease: cubic-bezier(.2, .8, .25, 1);
   --fast: .14s var(--ease);
   --slow: .22s var(--ease);
 
-  --display: "Bricolage Grotesque", "Mukta", system-ui, sans-serif;
-  --body: "Mukta", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --hindi: "Tiro Devanagari Hindi", "Mukta", serif;
+  /* one family, everywhere */
+  --display: "Quicksand", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Quicksand", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
   --nav-h: 60px;
   --wrap: 780px;
+  --dot: rgba(19, 62, 98, .055);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,7 +72,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   /* a faint ledger grid, paper, not decoration */
-  background-image: radial-gradient(rgba(11, 31, 30, .055) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 24px 24px;
   -webkit-font-smoothing: antialiased;
 }
@@ -94,9 +100,9 @@ img, svg { max-width: 100%; }
 .brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--ink); }
 .logo { flex: 0 0 auto; display: block; overflow: visible; }
 .logo-body { fill: var(--logo-body); }
-.logo-bar { fill: var(--coral); }
+.logo-fold { fill: var(--logo-fold); }
 .brand-name .bb-1 { color: var(--ink); }
-.brand-name .bb-2 { color: var(--coral); }
+.brand-name .bb-2 { color: var(--accent-text); }
 .brand-name { font-family: var(--display); font-weight: 700; font-size: 1.02rem; letter-spacing: -.015em; }
 .brand-name b { font-weight: 800; }
 .nav-link {

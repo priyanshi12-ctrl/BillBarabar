@@ -1,10 +1,12 @@
-// Light / dark switch. The light theme is the warm default; dark is kept and remembered. The
+// Light / dark switch. Light is the off-white default; dark is navy-tinted and remembered. The
 // choice is applied by a tiny inline script in the page head, so the right theme is painted
 // before the first frame.
 (function () {
   var KEY = 'hs-theme';
   var root = document.documentElement;
   var btn = document.getElementById('themeToggle');
+  // the browser chrome should match the page it is framing
+  var CHROME = { light: '#e9f1f6', dark: '#071520' };
 
   function system() {
     try {
@@ -19,6 +21,8 @@
   function paint(theme) {
     root.setAttribute('data-theme', theme);
     if (btn) btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && CHROME[theme]) meta.setAttribute('content', CHROME[theme]);
     return theme;
   }
   function remember(theme) {

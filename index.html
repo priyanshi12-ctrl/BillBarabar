@@ -5,28 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>try{var hsT=localStorage.getItem("hs-theme");if(hsT==="light"||hsT==="dark"){document.documentElement.setAttribute("data-theme",hsT)}else{document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
   <script>
-  /* Two flags, both set before the first paint so nothing flashes:
-     rc-anim  the hero receipt hides its parts, then counts them in (landing.js);
-     rv       everything marked data-rv waits below the fold and fades up on scroll.
-     Each flag has a failsafe here, so a page without JS still shows everything. */
+  /* rv: elements marked data-rv wait below the fold and fade up when they arrive.
+     If landing.js never runs, the flag comes off after four seconds and the page is simply complete. */
   try {
     if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.className += ' rc-anim rv';
+      document.documentElement.className += ' rv';
       setTimeout(function () {
-        if (!document.documentElement.classList.contains('rc-done')) {
-          document.documentElement.classList.remove('rc-anim');
-        }
+        if (!window.__bbAnimReady) document.documentElement.classList.remove('rv');
       }, 3000);
       setTimeout(function () {
-        if (!document.querySelector('[data-rv].rv-in')) {
-          document.documentElement.classList.remove('rv');
-        }
+        if (!document.querySelector('[data-rv].rv-in')) document.documentElement.classList.remove('rv');
       }, 4000);
     }
   } catch (e) {}
   </script>
   <title>BillBarabar: split the bill, barabar</title>
-  <meta name="description" content="Snap, say or type any bill. BillBarabar works out exactly what each person owes, to the paisa, and opens a UPI link for everyone who has to pay. No login. Bills stay on your phone." />
+  <meta name="description" content="Photograph the bill, say the lines out loud, or type them. BillBarabar works out what each person owes, to the paisa, and opens a UPI link with their amount already in it. No login. Bills stay in your browser." />
   <meta property="og:title" content="BillBarabar: split the bill, barabar" />
   <meta property="og:description" content="Photo, voice or text. Shares that add up to the printed total, and a UPI link for every person." />
   <meta property="og:type" content="website" />
@@ -35,441 +29,353 @@
   <meta property="og:image" content="https://billbarabar.vercel.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="BillBarabar: a receipt, torn, with two coral bars beneath it." />
+  <meta property="og:image:alt" content="BillBarabar: a cerulean letter B drawn as a receipt with a folded corner and two lines, over the words Split the bill, barabar." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BillBarabar: split the bill, barabar" />
   <meta name="twitter:description" content="Photo, voice or text. Shares that add up to the printed total, and a UPI link for every person." />
   <meta name="twitter:image" content="https://billbarabar.vercel.app/og-image.png" />
-  <meta name="theme-color" content="#faf9f4" />
+  <meta name="theme-color" content="#e9f1f6" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/patch.css" />
   <link rel="stylesheet" href="/landing.css" />
 </head>
 <body class="landing">
 
-<header class="nav">
-  <a class="brand" href="/" aria-label="BillBarabar, home">
-    <svg class="logo" viewBox="0 0 64 71" width="24" height="27" aria-hidden="true" focusable="false">
-      <path class="logo-body" d="M12 11a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v29l-6.667-6-6.667 6-6.666-6-6.667 6-6.667-6-6.666 6z"/>
-      <rect class="logo-bar" x="12" y="46" width="40" height="7.5" rx="3.75"/>
-      <rect class="logo-bar" x="12" y="59.5" width="40" height="7.5" rx="3.75"/>
-    </svg>
-    <span class="brand-name"><span class="bb-1">Bill</span><span class="bb-2">Barabar</span></span>
-  </a>
-  <nav class="nav-links" aria-label="Sections">
-    <a class="nav-link" href="#how">How it works</a>
-    <a class="nav-link" href="#features">Features</a>
-    <a class="nav-link" href="#questions">Questions</a>
-  </nav>
-  <a class="nav-cta" href="/app.html">Split a bill</a>
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
-    <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
-    <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
-  </button>
-</header>
+<!-- The mark, defined once per page and used everywhere by reference. Keeping it in the document
+     lets the gradient follow the theme. -->
+<svg class="bb-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="bbMark" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--mark-1, #82bad0)"/>
+      <stop offset=".42" stop-color="var(--mark-2, #4f8fae)"/>
+      <stop offset="1" stop-color="var(--mark-3, #2b5f82)"/>
+    </linearGradient>
+    <linearGradient id="bbFold" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="var(--fold-1, #5e97b4)"/>
+      <stop offset="1" stop-color="var(--fold-2, #2f688c)"/>
+    </linearGradient>
+  </defs>
+  <symbol id="bb-logo" viewBox="0 0 290 312">
+    <path fill="none" stroke="url(#bbMark)" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"
+          d="M74 17h127.5a71 71 0 0 1 49.5 122c7 13 7 27 0 40a68.25 68.25 0 0 1-46.75 116.5H16.5"/>
+    <path fill="none" stroke="url(#bbMark)" stroke-width="33" stroke-linecap="round" d="M16.5 80v215.5"/>
+    <rect x="79" y="114" width="118" height="31" rx="15.5" fill="url(#bbMark)"/>
+    <rect x="79" y="170" width="118" height="31" rx="15.5" fill="url(#bbMark)"/>
+    <path fill="url(#bbFold)" d="M74 17H13a13 13 0 0 0-13 13v52.5Z"/>
+  </symbol>
+</svg>
 
-<main>
+<div class="lp-page">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero-l">
-    <div class="hero-copy">
-      <p class="eyebrow" data-rv>Built for how India pays</p>
-      <h1 data-rv>Split the bill,<br /><em class="hi">barabar</em>.</h1>
-      <p class="hero-lede" data-rv>
-        Snap a photo, say the lines out loud, or type them. BillBarabar works out exactly what
-        each person owes, to the paisa, and opens a UPI link for everyone who has to pay.
-      </p>
-      <div class="hero-actions" data-rv>
-        <a class="btn btn-primary" href="/app.html">Split a bill <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
-      </div>
-      <ul class="hero-facts" data-rv>
-        <li>No sign-up, ever</li>
-        <li>Bills stay on your phone</li>
-        <li>A UPI link per person</li>
-      </ul>
-    </div>
+  <header class="lp-nav">
+    <div class="lp-nav-in">
+      <a class="lp-brand" href="/" aria-label="BillBarabar, home">
+        <svg class="lp-mark" viewBox="0 0 290 312" width="30" height="32" aria-hidden="true" focusable="false"><use href="#bb-logo"/></svg>
+        <span class="lp-word"><span class="w1">Bill</span><span class="w2">Barabar</span></span>
+      </a>
 
-    <!-- the product, not a screenshot: this receipt is HTML -->
-    <div class="hero-stage" aria-label="A real bill from the built-in samples, split three ways">
-      <div class="paper" id="heroReceipt">
-        <div class="paper-head">
-          <span class="paper-shop">Hotel Annapurna</span>
-          <span class="paper-meta">Table 4 · 21/12/26</span>
-        </div>
-        <ul class="paper-lines">
-          <li><span class="q">2</span><span class="n">Paneer Tikka</span><span class="p">₹240</span></li>
-          <li><span class="q">4</span><span class="n">Butter Naan</span><span class="p">₹240</span></li>
-          <li><span class="q">1</span><span class="n">Dal Makhani</span><span class="p">₹180</span></li>
-          <li><span class="q">1</span><span class="n">Jeera Rice</span><span class="p">₹120</span></li>
-          <li class="charge"><span class="q"></span><span class="n">GST 5%</span><span class="p">₹39</span></li>
-        </ul>
-        <div class="paper-total"><span>Total</span><b>₹819</b></div>
-        <div class="paper-tear" aria-hidden="true"></div>
-        <div class="paper-split">
-          <p class="ps-label">Item-wise, three people</p>
-          <div class="ps-rows">
-            <div class="ps-row"><span class="av av-1">V</span><span class="ps-name">Vidyut</span><b>₹263</b></div>
-            <div class="ps-row"><span class="av av-2">M</span><span class="ps-name">Mohor</span><b>₹323</b></div>
-            <div class="ps-row"><span class="av av-3">A</span><span class="ps-name">Atharva</span><b>₹233</b></div>
-          </div>
-          <p class="ps-sum"><span aria-hidden="true">✓</span> Adds up to ₹819, exactly</p>
-        </div>
-      </div>
-      <div class="stage-tag" aria-hidden="true">adds up to the last paisa</div>
-    </div>
-  </section>
+      <nav class="lp-links" aria-label="Sections on this page">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#safety">Safety</a>
+      </nav>
 
-  <!-- ============ THREE WAYS IN ============ -->
-  <section class="band" id="ways">
-    <div class="wrap">
-      <div class="sec-head has-kicker" data-rv>
-        <p class="kicker">Photo, voice or text</p>
-        <h2 class="sec-title">Three ways in. One way out: paid.</h2>
-        <p class="sec-lede">However the bill reaches you, whether a photo, a sentence or a typed list, it lands in the same place.</p>
-      </div>
-      <div class="ways">
-        <article class="way" data-rv>
-          <span class="way-ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
-          </span>
-          <h3>Say it</h3>
-          <p>Read the bill out loud, in English or Hinglish. The parser knows that “do chai bees bees” is two chais at twenty each.</p>
-          <p class="way-eg">“do chai bees bees, bun maska chalis”</p>
-        </article>
-        <article class="way" data-rv>
-          <span class="way-ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l2-2.5h6l2 2.5h3V20H4z"/><circle cx="12" cy="13.6" r="3.3"/></svg>
-          </span>
-          <h3>Snap it</h3>
-          <p>Photograph the paper. Lines, quantities and charges come back as a list you can correct before anything is split.</p>
-          <p class="way-eg">Read on your device, or with the AI scanner on</p>
-        </article>
-        <article class="way" data-rv>
-          <span class="way-ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>
-          </span>
-          <h3>Type it</h3>
-          <p>Paste a list, or tap it in line by line. “2 paneer tikka 240” is a quantity, a name and a total; the rest follows.</p>
-          <p class="way-eg">Three sample bills are built in to try</p>
-        </article>
+      <div class="lp-nav-end">
+        <button class="lp-theme" id="themeToggle" type="button" aria-label="Switch to dark mode">
+          <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+        </button>
+        <a class="lp-btn lp-btn-sm" href="/app.html">Get Started</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ============ JOURNEY: sticky phone that fills as you scroll ============ -->
-  <section class="journey" id="how">
-    <div class="wrap journey-grid">
+  <main>
 
-      <div class="journey-copy">
-        <p class="kicker" data-rv>From paper to paid</p>
-        <h2 class="sec-title" data-rv>Five steps, and nobody has to do the maths twice.</h2>
-
-        <article class="jstep" data-from="1">
-          <span class="jnum">1</span>
-          <h3>The bill goes in</h3>
-          <p>Photograph it, speak it or type it. BillBarabar keeps the quantities: two paneer tikka at ₹120 is ₹240, not a line you have to re-add by hand.</p>
-        </article>
-
-        <article class="jstep" data-from="2">
-          <span class="jnum">2</span>
-          <h3>Say who had what</h3>
-          <p>Tap a name under each line. An item nobody claims is shared by everyone, so the dal stays fair and the extra naan doesn’t.</p>
-        </article>
-
-        <article class="jstep" data-from="3">
-          <span class="jnum">3</span>
-          <h3>Split it three ways, not one</h3>
-          <p>Equal, item-wise, or fixed amounts for the people who already paid. All of it is arithmetic in integer paise, so the shares land on the printed total, not a rupee near it.</p>
-        </article>
-
-        <article class="jstep" data-from="4">
-          <span class="jnum">4</span>
-          <h3>See who owes whom</h3>
-          <p>Not a list of transfers, but the shortest set that settles the table. One payer collects from two, and it says so plainly.</p>
-        </article>
-
-        <article class="jstep" data-from="5">
-          <span class="jnum">5</span>
-          <h3>Everyone taps and pays</h3>
-          <p>Each person gets a UPI link with their own amount already in it, and a QR code for the phone that has to pay. Works with GPay, PhonePe, Paytm or any UPI app.</p>
-        </article>
-
-        <p class="journey-end" data-rv><a class="btn btn-primary" href="/app.html">Try it on a real bill <span aria-hidden="true">→</span></a></p>
+    <!-- ---------- hero: the promise, and the app on a laptop ---------- -->
+    <section class="lp-hero">
+      <div class="lp-hero-l">
+        <p class="lp-badge" data-rv>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>
+          Photo, voice or typed lines
+        </p>
+        <h1 data-rv>Split the bill,<br /><span>barabar.</span></h1>
+        <p class="lp-lede" data-rv>
+          Photograph the bill, say the lines out loud, or type them in. BillBarabar works out what
+          each person owes, to the paisa, and opens a UPI link with their amount already in it.
+        </p>
+        <a class="lp-btn lp-btn-lg" href="/app.html" data-rv>Get Started</a>
+        <p class="lp-trust" data-rv>Free to use <i></i> No account <i></i> Bills stay in this browser</p>
       </div>
 
-      <!-- the device: pure HTML and CSS -->
-      <div class="journey-stage">
-        <div class="phone" id="phone" data-step="1">
-          <div class="phone-notch" aria-hidden="true"></div>
-          <div class="phone-screen">
-
-            <div class="ph-bar">
-              <span class="ph-back" aria-hidden="true">‹</span>
-              <span class="ph-title">Hotel Annapurna</span>
-              <span class="ph-step" id="phStep">1 / 5</span>
-            </div>
-
-            <div class="ph-body">
-              <ul class="ph-items">
-                <li>
-                  <span class="pi-main"><b>2</b> Paneer Tikka</span><span class="pi-amt">₹240</span>
-                  <span class="pi-who" data-from="2"><i class="av av-1">V</i><i class="av av-2">M</i><i class="av av-3">A</i></span>
-                </li>
-                <li>
-                  <span class="pi-main"><b>4</b> Butter Naan</span><span class="pi-amt">₹240</span>
-                  <span class="pi-who" data-from="2"><i class="av av-1">V</i><i class="av av-2">M</i><i class="av av-3">A</i></span>
-                </li>
-                <li>
-                  <span class="pi-main"><b>1</b> Dal Makhani</span><span class="pi-amt">₹180</span>
-                  <span class="pi-who" data-from="2"><i class="av av-1">V</i><i class="av av-2">M</i></span>
-                </li>
-                <li>
-                  <span class="pi-main"><b>1</b> Jeera Rice</span><span class="pi-amt">₹120</span>
-                  <span class="pi-who" data-from="2"><i class="av av-2">M</i><i class="av av-3">A</i></span>
-                </li>
-                <li class="ph-charge">
-                  <span class="pi-main">GST 5%</span><span class="pi-amt">₹39</span>
-                </li>
-              </ul>
-
-              <div class="ph-total"><span>Total</span><b>₹819</b></div>
-
-              <div class="ph-shares" data-from="3">
-                <p class="ph-label">Each person’s share</p>
-                <div class="ph-share"><span class="av av-1">V</span><span>Vidyut</span><b>₹263</b></div>
-                <div class="ph-share"><span class="av av-2">M</span><span>Mohor</span><b>₹323</b></div>
-                <div class="ph-share"><span class="av av-3">A</span><span>Atharva</span><b>₹233</b></div>
-                <p class="ph-check"><span aria-hidden="true">✓</span> ₹263 + ₹323 + ₹233 = ₹819</p>
+      <div class="lp-hero-r">
+        <!-- The product shot is built from the app's own screen: the Goa sample bill, four people,
+             equal split, and the three UPI links the split engine actually produces. -->
+        <div class="lp-lap" id="heroLap">
+          <div class="lp-lid">
+            <span class="lp-cam" aria-hidden="true"></span>
+            <div class="lp-screen">
+              <div class="lp-chrome" aria-hidden="true">
+                <div class="lp-tabs">
+                  <span class="lp-dots"><i></i><i></i><i></i></span>
+                  <span class="lp-tab">
+                    <svg viewBox="0 0 290 312" width="11" height="12" aria-hidden="true"><use href="#bb-logo"/></svg>
+                    BillBarabar
+                    <b>×</b>
+                  </span>
+                  <span class="lp-plus">+</span>
+                </div>
+                <div class="lp-bar">
+                  <span class="lp-arrows">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.6 6"/><path d="M20 4v7h-7"/></svg>
+                  </span>
+                  <span class="lp-url">
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+                    billbarabar.vercel.app/app.html
+                  </span>
+                  <span class="lp-pins">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 4 2.4 5.2 5.6.6-4.2 3.9 1.1 5.6L12 16.6 7.1 19.3l1.1-5.6L4 9.8l5.6-.6z"/></svg>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h9M9 12h9M9 19h9"/><circle cx="5" cy="5" r="1.1"/><circle cx="5" cy="12" r="1.1"/><circle cx="5" cy="19" r="1.1"/></svg>
+                  </span>
+                </div>
               </div>
 
-              <div class="ph-settle" data-from="4">
-                <p class="ph-label">Settle up</p>
-                <div class="ph-transfer"><span class="av av-2">P</span><span class="pt-arrow" aria-hidden="true">→</span><span class="av av-1">R</span><span class="pt-text">Mohor to Vidyut</span><b>₹323</b></div>
-                <div class="ph-transfer"><span class="av av-3">A</span><span class="pt-arrow" aria-hidden="true">→</span><span class="av av-1">R</span><span class="pt-text">Atharva to Vidyut</span><b>₹233</b></div>
-              </div>
+              <div class="lp-app">
+                <div class="lp-app-head">
+                  <h2>Goa trip, Britto&rsquo;s</h2>
+                  <p>₹1,650 &nbsp;·&nbsp; 4 people &nbsp;·&nbsp; equal split</p>
+                </div>
 
-              <div class="ph-pay" data-from="5">
-                <button class="btn btn-primary btn-small" type="button" tabindex="-1">Pay ₹323 with UPI</button>
-                <div class="ph-qr" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span><span></span>
-                  <span></span><span></span><span></span><span></span><span></span><span></span>
-                  <span></span><span></span><span></span><span></span>
+                <ul class="lp-people">
+                  <li class="paid"><span class="pv">N</span><b>Neha</b><i>PAID</i></li>
+                  <li><span class="pv">A</span><b>Arjun</b></li>
+                  <li><span class="pv">K</span><b>Kabir</b></li>
+                  <li><span class="pv">M</span><b>Meera</b></li>
+                </ul>
+
+                <div class="lp-app-body">
+                  <ul class="lp-lines">
+                    <li><span class="q">2</span><span class="n">Fish Thali</span><span class="a">₹700</span></li>
+                    <li><span class="q">1</span><span class="n">Prawn Balchao</span><span class="a">₹380</span></li>
+                    <li><span class="q">2</span><span class="n">Bebinca</span><span class="a">₹240</span></li>
+                    <li><span class="q">3</span><span class="n">Fresh Lime Soda</span><span class="a">₹180</span></li>
+                    <li class="svc"><span class="q"></span><span class="n">Service charge 10%</span><span class="a">₹150</span></li>
+                  </ul>
+
+                  <div class="lp-settle">
+                    <h3>Settle up</h3>
+                    <ul>
+                      <li><span class="av">A</span><span class="txt">Arjun pays Neha</span><b>₹412.50</b></li>
+                      <li><span class="av">K</span><span class="txt">Kabir pays Neha</span><b>₹412.50</b></li>
+                      <li><span class="av">M</span><span class="txt">Meera pays Neha</span><b>₹412.50</b></li>
+                    </ul>
+                    <span class="lp-pay">Pay via UPI</span>
+                    <p class="lp-settle-note">One UPI link each, built from Neha&rsquo;s UPI ID.</p>
+                  </div>
+                </div>
+
+                <div class="lp-hl">
+                  <span><b>Equal split</b></span>
+                  <span>₹412.50 each</span>
+                  <span>3 UPI links ready</span>
                 </div>
               </div>
             </div>
-
           </div>
+          <div class="lp-deck"><span class="lp-notch"></span></div>
+        </div>
+
+        <div class="lp-scan" id="heroScan">
+          <p class="lp-scan-k">Scan &amp; extract</p>
+          <div class="lp-shot" aria-hidden="true">
+            <svg viewBox="0 0 96 74" focusable="false">
+              <rect class="sh-paper" x="26" y="12" width="44" height="50" rx="3" />
+              <path class="sh-lines" d="M33 22h30M33 30h30M33 38h22M33 46h26" />
+              <path class="sh-total" d="M33 54h20" />
+              <path class="sh-corner" d="M8 20V10a2 2 0 0 1 2-2h10M88 54v10a2 2 0 0 1-2 2H76" />
+            </svg>
+          </div>
+          <p class="lp-scan-v">₹1,650 read</p>
+          <p class="lp-scan-s">5 lines · 4 people</p>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ---------- how it works ---------- -->
+    <section class="lp-how" id="how">
+      <div class="lp-wrap">
+        <h2 data-rv>How BillBarabar works</h2>
+        <p class="lp-sub" data-rv>Three steps, and you check every one of them.</p>
 
-  <!-- ============ FEATURES ============ -->
-  <section class="band alt" id="features">
-    <div class="wrap">
-      <div class="sec-head has-kicker" data-rv>
-        <p class="kicker">What is inside</p>
-        <h2 class="sec-title">Everything the table argues about, already handled.</h2>
+        <ol class="lp-steps">
+          <li data-rv>
+            <span class="lp-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l2-2.5h6l2 2.5h3V20H4z"/><circle cx="12" cy="13.6" r="3.3"/></svg>
+            </span>
+            <h3>1. Photograph, say or type</h3>
+            <p>The photo is read on your device. Or paste the list — <q>2 paneer tikka 240</q> — and the parser does the rest.</p>
+          </li>
+          <li data-rv>
+            <span class="lp-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/><path d="m17.5 16.5 1.6 1.6 3-3.2"/></svg>
+            </span>
+            <h3>2. Check the lines</h3>
+            <p>Every line arrives as text you can correct: name, quantity, amount. Nothing is split until you say so.</p>
+          </li>
+          <li data-rv>
+            <span class="lp-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M3 10.5h18"/><path d="M7 14.5h4"/></svg>
+            </span>
+            <h3>3. A UPI link each</h3>
+            <p>Equal shares or item-wise, the links carry the exact amount. You pay in your own UPI app.</p>
+          </li>
+        </ol>
       </div>
-      <div class="feat-grid">
-        <article class="feat" data-rv><h3>Paise-exact, always</h3><p>Every share is computed in integer paise and checked against the printed total. If a rupee ever went missing, the tests would fail first.</p></article>
-        <article class="feat" data-rv><h3>Item-wise, not just equal</h3><p>Someone had the prawns and someone didn’t. Each line goes to the people who shared it, and the taxes are shared by all.</p></article>
-        <article class="feat" data-rv><h3>Charges and discounts</h3><p>GST, service charge, a rounding line, a ₹50 off coupon: each is a line of its own, spread the same way the bill spreads it.</p></article>
-        <article class="feat" data-rv><h3>More than one payer</h3><p>Two people put money down. Record what each paid and the app works out the net for everyone instead of guessing.</p></article>
-        <article class="feat" data-rv><h3>UPI links and QR codes</h3><p>A <code>upi://</code> link per person with their amount filled in, plus a QR for the one who has to scan. No screenshots of a phone number.</p></article>
-        <article class="feat" data-rv><h3>A summary for the group</h3><p>One tap copies a plain-text breakdown, or opens WhatsApp with the whole split already written out.</p></article>
-        <article class="feat" data-rv><h3>A book of past bills</h3><p>Save a bill, rename it, come back to it. Mark repayments as they happen and the count stays honest.</p></article>
-        <article class="feat" data-rv><h3>Installs, and works in the dark</h3><p>It’s a PWA: add it to the home screen, and use it in a light or dark theme. No app store, no 40 MB download.</p></article>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ WHERE BILLS HAPPEN ============ -->
-  <section class="band places" id="places">
-    <div class="wrap">
-      <div class="sec-head has-kicker" data-rv>
-        <p class="kicker">Every table, its own maths</p>
-        <h2 class="sec-title">A restaurant bill. A chai stall. A trip nobody wants to re-add.</h2>
-        <p class="sec-lede">Three sample bills ship with the app, so you can see a real split in ten seconds, then bring your own.</p>
-      </div>
+    <!-- ---------- features ---------- -->
+    <section class="lp-feat" id="features">
+      <div class="lp-wrap">
+        <h2 data-rv>Built for every expense</h2>
 
-      <div class="place-grid">
-        <article class="place" data-rv>
-          <div class="place-media">
-            <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a2.5 2.5 0 0 0 5 0V3M7.5 10v11M17.5 3c-1.5 1.5-2 3-2 5.5S17.5 12 17.5 12v9"/></svg>
+        <div class="lp-cards">
+          <article data-rv>
+            <div class="lp-art lp-art-scan" aria-hidden="true">
+              <div class="art-scan">
+                <div class="art-paper">
+                  <b>Britto&rsquo;s</b>
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+            </div>
+            <div class="lp-card-b">
+              <h3>Reading a bill from a photo</h3>
+              <p>Lines, quantities and charges come back as a list you can edit. The scan never decides a share on its own.</p>
+            </div>
+          </article>
+
+          <article data-rv>
+            <div class="lp-art lp-art-trip" aria-hidden="true">
+              <div class="art-trip">
+                <p>Trip summary</p>
+                <ul>
+                  <li><span>Beach shack dinner</span><b>₹1,650</b></li>
+                  <li><span>Cab to Panaji</span><b>₹540</b></li>
+                  <li><span>Villa, two nights</span><b>₹6,000</b></li>
+                </ul>
+              </div>
+            </div>
+            <div class="lp-card-b">
+              <h3>Bills kept for a trip</h3>
+              <p>Saved in this browser, so a weekend of bills reopens where you left it. Nothing is uploaded to keep it.</p>
+            </div>
+          </article>
+
+          <article data-rv>
+            <div class="lp-art lp-art-upi" aria-hidden="true">
+              <div class="art-tile">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7"/><path d="M3.5 20.5h17"/></svg>
+              </div>
+              <svg class="art-arrow" viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h30l-5-4M38 11H8l5 4"/></svg>
+              <div class="art-tile">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+              </div>
+            </div>
+            <div class="lp-card-b">
+              <h3>One UPI link per person</h3>
+              <p>Each link opens your own UPI app with the payer, the payee and the amount filled in. BillBarabar never sees the money.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- what leaves the phone ---------- -->
+    <section class="lp-safety" id="safety">
+      <div class="lp-wrap lp-safety-in">
+        <div class="lp-safety-l">
+          <h2 data-rv>What leaves your phone, and what doesn&rsquo;t.</h2>
+          <p data-rv>Most apps bury this. Here it is on the front page, and the app says the same thing.</p>
+          <a class="lp-link" href="/privacy.html" data-rv>The long version</a>
+        </div>
+
+        <ul class="lp-safety-r">
+          <li data-rv>
+            <span class="h-ic" aria-hidden="true">✓</span>
+            <div><b>Your bills live in this browser.</b> No account, no server copy of your bill, nothing to log in to.</div>
+          </li>
+          <li data-rv>
+            <span class="h-ic" aria-hidden="true">✓</span>
+            <div><b>Photos can be read entirely on your device.</b> Switch the AI scanner off and the OCR runs locally.</div>
+          </li>
+          <li data-rv>
+            <span class="h-ic hi" aria-hidden="true">!</span>
+            <div><b>With the AI scanner on, the photo is sent to a scanning service to be read.</b> That is the trade: better reading, one photo off the phone. It is a switch, not a default you cannot find.</div>
+          </li>
+          <li data-rv>
+            <span class="h-ic" aria-hidden="true">✓</span>
+            <div><b>Payments are marked by hand.</b> BillBarabar does not connect to your bank and cannot confirm that money arrived; it opens the UPI app, you both know when it is done.</div>
+          </li>
+          <li data-rv>
+            <span class="h-ic" aria-hidden="true">✓</span>
+            <div><b>No tracking, no ads, no analytics.</b> There is nothing in the page that phones home.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- the closing band ---------- -->
+    <section class="lp-cta">
+      <div class="lp-wrap">
+        <div class="lp-cta-in">
+          <h2 data-rv>Ready to make your bills Barabar?</h2>
+          <p data-rv>Open the app and settle one bill. No account, no waiting.</p>
+          <a class="lp-btn lp-btn-light" href="/app.html" data-rv>Get Started</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lp-foot">
+      <div class="lp-wrap lp-foot-in">
+        <div class="lp-foot-brand">
+          <a class="lp-brand" href="/" aria-label="BillBarabar, home">
+            <svg class="lp-mark" viewBox="0 0 290 312" width="24" height="26" aria-hidden="true" focusable="false"><use href="#bb-logo"/></svg>
+            <span class="lp-word"><span class="w1">Bill</span><span class="w2">Barabar</span></span>
+          </a>
+          <p>Equal splits. Easy bills.</p>
+        </div>
+
+        <nav class="lp-foot-cols" aria-label="Footer">
+          <div>
+            <h4>Product</h4>
+            <a href="#how">How it works</a>
+            <a href="#features">Features</a>
+            <a href="#safety">Safety</a>
           </div>
-          <div class="place-body">
-            <h3>Hotel Annapurna</h3>
-            <p class="place-meta">Dinner for three · ₹819</p>
-            <p class="place-note">Paneer tikka shared by all, dal by two, GST by everyone.</p>
+          <div>
+            <h4>App</h4>
+            <a href="/app.html">Open the app</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="https://github.com/priyanshi12-ctrl/HisaabSplit" rel="noopener">Source</a>
           </div>
-        </article>
-
-        <article class="place" data-rv>
-          <div class="place-media">
-            <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 9h2.2a2.3 2.3 0 0 1 0 4.6H16"/><path d="M4 21h13"/></svg>
-          </div>
-          <div class="place-body">
-            <h3>Gupta Chai Stall</h3>
-            <p class="place-meta">Morning chai for two · ₹225</p>
-            <p class="place-note">Six chais, three bun maska, two maggi. Nobody argues.</p>
-          </div>
-        </article>
-
-        <article class="place" data-rv>
-          <div class="place-media">
-            <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 19h17"/><path d="M6 19V9l6-4 6 4v10"/><path d="M10 19v-4h4v4"/></svg>
-          </div>
-          <div class="place-body">
-            <h3>Britto’s, Goa</h3>
-            <p class="place-meta">A trip, four ways · ₹1,650</p>
-            <p class="place-note">A 10% service charge that nobody wanted to divide by hand.</p>
-          </div>
-        </article>
-
-        <article class="place place-more" data-rv>
-          <div class="place-media place-media-empty">
-            <span class="plus" aria-hidden="true">+</span>
-          </div>
-          <div class="place-body">
-            <h3>Your bill next</h3>
-            <p class="place-meta">Any paper with numbers on it</p>
-            <p class="place-note">Photograph it, say it, or type it. It’s all yours.</p>
-          </div>
-        </article>
+        </nav>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ HONESTY / PRIVACY ============ -->
-  <section class="band" id="privacy-note">
-    <div class="wrap honesty">
-      <div>
-        <p class="kicker" data-rv>Said plainly</p>
-        <h2 class="sec-title" data-rv>What leaves your phone, and what doesn’t.</h2>
-        <p class="sec-lede" data-rv>Most apps bury this. Here it is on the front page.</p>
+      <div class="lp-wrap">
+        <p class="lp-foot-fine">© <span id="lpYear">2026</span> BillBarabar. A bill splitter that runs in your browser.</p>
       </div>
-      <ul class="honesty-list">
-        <li data-rv>
-          <span class="h-ic" aria-hidden="true">✓</span>
-          <div><b>Your bills live in this browser.</b> No account, no server copy of your bill, nothing to log in to.</div>
-        </li>
-        <li data-rv>
-          <span class="h-ic" aria-hidden="true">✓</span>
-          <div><b>Photos can be read entirely on your device.</b> Switch the AI scanner off and the OCR runs locally.</div>
-        </li>
-        <li data-rv>
-          <span class="h-ic h-warn" aria-hidden="true">!</span>
-          <div><b>With the AI scanner on, the photo is sent to a scanning service</b> to be read. That’s the trade: better reading, one photo off the phone. It’s a switch, not a default you can’t find.</div>
-        </li>
-        <li data-rv>
-          <span class="h-ic h-warn" aria-hidden="true">!</span>
-          <div><b>Voice input may use your browser’s online speech service</b>. That’s the browser’s doing, not ours.</div>
-        </li>
-        <li data-rv>
-          <span class="h-ic h-warn" aria-hidden="true">!</span>
-          <div><b>Payments are marked by hand.</b> BillBarabar doesn’t connect to your bank and can’t confirm that money arrived. It opens the UPI app; you both know when it’s done.</div>
-        </li>
-        <li data-rv>
-          <span class="h-ic" aria-hidden="true">✓</span>
-          <div><b>No tracking, no ads, no analytics.</b> There is nothing in the page that phones home.</div>
-        </li>
-      </ul>
-    </div>
-  </section>
+    </footer>
 
-  <!-- ============ FAQ ============ -->
-  <section class="band alt" id="questions">
-    <div class="wrap faq-layout">
-      <div class="faq-head" data-rv>
-        <p class="kicker">Questions</p>
-        <h2 class="sec-title">Questions, answered plainly.</h2>
-        <p class="sec-lede">The eight things people ask before the first bill.</p>
-      </div>
-      <div class="faq">
-        <details data-rv>
-          <summary>Do I need an account?</summary>
-          <p>No. There’s no login, no email, no OTP. Open the page and split a bill. Your bills are kept in this browser, under this site’s storage.</p>
-        </details>
-        <details data-rv>
-          <summary>Do I need the photo at all?</summary>
-          <p>No. The photo is one of three doors. Type the lines, or say them out loud: “2 paneer tikka 240” is enough for the parser. Three sample bills are built in if you just want to see it work.</p>
-        </details>
-        <details data-rv>
-          <summary>What if the scan reads a line wrong?</summary>
-          <p>Every scanned line is shown for you to edit before anything is split. Print clearly, keep the whole bill in frame, and check the total against the paper before you go on. A bad scan is a line you fix, not a number you’re stuck with.</p>
-        </details>
-        <details data-rv>
-          <summary>Does it understand Hinglish?</summary>
-          <p>Yes: “do chai bees bees, bun maska chalis” becomes two chais at ₹20 and a bun maska at ₹40. Bill lines in Hindi or English both parse, and Devanagari is set in its own typeface rather than squeezed into a Latin one.</p>
-        </details>
-        <details data-rv>
-          <summary>How does the UPI link work?</summary>
-          <p>Each person gets a standard <code>upi://pay</code> link with their amount and the payee’s UPI ID already filled in, plus a QR code of the same link. Tapping it opens whichever UPI app is on the phone. BillBarabar never sees the payment.</p>
-        </details>
-        <details data-rv>
-          <summary>Who is “the payer”?</summary>
-          <p>Whoever you say. Record what each person has already paid and the app computes the net position for everyone, so a table with two payers still settles in one or two transfers instead of five.</p>
-        </details>
-        <details data-rv>
-          <summary>Does it work offline?</summary>
-          <p>The app installs as a PWA and its shell is cached, so it opens without a connection. Reading a photo on-device needs no service; the AI scanner and voice input need a connection, because they use one.</p>
-        </details>
-        <details data-rv>
-          <summary>What about the money after the split?</summary>
-          <p>That part is yours. Mark a repayment as paid when it lands. BillBarabar keeps the count and the history for you, and says plainly that it hasn’t verified the transfer.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CLOSING ============ -->
-  <section class="closing">
-    <div class="wrap closing-inner">
-      <div class="closing-mark" aria-hidden="true" data-rv>
-        <svg viewBox="0 0 64 71" width="46" height="51" focusable="false">
-          <path class="logo-body" d="M12 11a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v29l-6.667-6-6.667 6-6.666-6-6.667 6-6.667-6-6.666 6z"/>
-          <rect class="logo-bar" x="12" y="46" width="40" height="7.5" rx="3.75"/>
-          <rect class="logo-bar" x="12" y="59.5" width="40" height="7.5" rx="3.75"/>
-        </svg>
-      </div>
-      <h2 data-rv>Next bill, split it barabar.</h2>
-      <p class="closing-lede" data-rv>Free, no login, and it takes about as long as reading the total aloud.</p>
-      <div class="closing-actions" data-rv>
-        <a class="btn btn-primary" href="/app.html">Open BillBarabar <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="footer-inner">
-    <a class="brand" href="/" aria-label="BillBarabar, home">
-      <svg class="logo" viewBox="0 0 64 71" width="20" height="22" aria-hidden="true" focusable="false">
-      <path class="logo-body" d="M12 11a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v29l-6.667-6-6.667 6-6.666-6-6.667 6-6.667-6-6.666 6z"/>
-      <rect class="logo-bar" x="12" y="46" width="40" height="7.5" rx="3.75"/>
-      <rect class="logo-bar" x="12" y="59.5" width="40" height="7.5" rx="3.75"/>
-    </svg>
-      <span class="brand-name"><span class="bb-1">Bill</span><span class="bb-2">Barabar</span></span>
-    </a>
-    <p class="footer-fine">
-      A bill splitter that runs in your browser. With AI scanning on, a photo is sent to a scanning
-      service to be read; with it off, photos are read on your device. Voice may use your browser’s
-      online speech service. Payments are opened in your UPI app, not verified here.
-    </p>
-    <a class="footer-link" href="https://github.com/priyanshi12-ctrl/HisaabSplit">Source</a>
-  </div>
-</footer>
+  </main>
+</div>
 
 <script src="/theme.js" defer></script>
 <script src="/nav.js" defer></script>

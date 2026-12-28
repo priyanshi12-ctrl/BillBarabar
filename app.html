@@ -14,20 +14,20 @@
   <meta property="og:image" content="https://billbarabar.vercel.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="BillBarabar, a bill split down the middle into two halves." />
+  <meta property="og:image:alt" content="BillBarabar: a navy letter B with a folded corner and an equals sign cut through it." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BillBarabar, split any bill, to the paisa" />
   <meta name="twitter:description" content="Photo, voice or text. Shares that add up to the total, and a UPI link for every person." />
   <meta name="twitter:image" content="https://billbarabar.vercel.app/og-image.png" />
-  <meta name="theme-color" content="#faf9f4" />
+  <meta name="theme-color" content="#f7f9fb" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22BillBarabar%22%2C%22short_name%22%3A%22BillBarabar%22%2C%22description%22%3A%22Split%20any%20bill%20by%20photo%2C%20text%20or%20voice.%20Hinglish%20bill%20splitter%20with%20UPI%20links.%22%2C%22start_url%22%3A%22%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23faf7f0%22%2C%22theme_color%22%3A%22%23a9502f%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22%2Ffavicon.svg%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/patch.css" />
   <style>/* the lines are already listed in the Bill card: show only the scan message here.
@@ -37,13 +37,31 @@
   .ocr-review .ocr-lines,.ocr-review .ocr-charges,.ocr-review .ocr-sum{display:none}</style>
 </head>
 <body>
+<svg class="bb-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="bbMark" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--mark-1, #82bad0)"/>
+      <stop offset=".42" stop-color="var(--mark-2, #4f8fae)"/>
+      <stop offset="1" stop-color="var(--mark-3, #2b5f82)"/>
+    </linearGradient>
+    <linearGradient id="bbFold" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="var(--fold-1, #5e97b4)"/>
+      <stop offset="1" stop-color="var(--fold-2, #2f688c)"/>
+    </linearGradient>
+  </defs>
+  <symbol id="bb-logo" viewBox="0 0 290 312">
+    <path fill="none" stroke="url(#bbMark)" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"
+          d="M74 17h127.5a71 71 0 0 1 49.5 122c7 13 7 27 0 40a68.25 68.25 0 0 1-46.75 116.5H16.5"/>
+    <path fill="none" stroke="url(#bbMark)" stroke-width="33" stroke-linecap="round" d="M16.5 80v215.5"/>
+    <rect x="79" y="114" width="118" height="31" rx="15.5" fill="url(#bbMark)"/>
+    <rect x="79" y="170" width="118" height="31" rx="15.5" fill="url(#bbMark)"/>
+    <path fill="url(#bbFold)" d="M74 17H13a13 13 0 0 0-13 13v52.5Z"/>
+  </symbol>
+</svg>
+
 <header class="nav" id="top">
   <a class="brand" href="/" aria-label="BillBarabar, home">
-    <svg class="logo" viewBox="0 0 64 71" width="26" height="29" aria-hidden="true" focusable="false">
-      <path class="logo-body" d="M12 11a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v29l-6.667-6-6.667 6-6.666-6-6.667 6-6.667-6-6.666 6z"/>
-      <rect class="logo-bar" x="12" y="46" width="40" height="7.5" rx="3.75"/>
-      <rect class="logo-bar" x="12" y="59.5" width="40" height="7.5" rx="3.75"/>
-    </svg>
+    <svg class="logo" viewBox="0 0 290 312" width="26" height="28" aria-hidden="true" focusable="false"><use href="#bb-logo"/></svg>
     <span class="brand-name"><span class="bb-1">Bill</span><span class="bb-2">Barabar</span></span>
   </a>
   <nav class="nav-links" aria-label="Sections">
@@ -340,8 +358,15 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <span class="brand-name"><span class="bb-1">Bill</span><span class="bb-2">Barabar</span></span>
+    <a class="brand" href="/" aria-label="BillBarabar, home">
+      <svg class="logo" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true" focusable="false">
+        <path class="logo-body" fill-rule="evenodd" d="M22 8 H40 A12 12 0 0 1 40 32 H38 A14 12 0 0 1 38 56 H10 V19 Z M28 17.5 H38.5 A4.75 4.75 0 0 1 38.5 27 H28 A4.75 4.75 0 0 1 28 17.5 Z M28 37 H38.5 A4.75 4.75 0 0 1 38.5 46.5 H28 A4.75 4.75 0 0 1 28 37 Z"/>
+        <path class="logo-fold" d="M22 8 L10 19 L10 8 Z"/>
+      </svg>
+      <span class="brand-name"><span class="bb-1">Bill</span><span class="bb-2">Barabar</span></span>
+    </a>
     <p class="footer-fine">No login. With AI scanning on, a photo is sent to a scanning service to be read; with it off, photos are read on your device. Voice may use your browser's online speech service.</p>
+    <a class="footer-link" href="/privacy.html">Privacy</a>
   </div>
 </footer>
 

@@ -2,34 +2,41 @@
    The light palette is restated explicitly (so the two themes can be read side by side), the dark
    palette lives here, and this is where the few component corrections that came later belong. */
 
-/* ---------- light: paper, ink, slate, terracotta ---------- */
+/* ---------- light: off-white paper, navy ink ---------- */
 html[data-theme="light"] {
   color-scheme: light;
-  --paper: #faf9f4;
-  --paper-2: #f1efe6;
+  --paper: #f7f9fb;
+  --paper-2: #edf2f6;
   --card: #ffffff;
-  --ink: #0b1f1e;
-  --ink-soft: #3d5350;
-  --ink-faint: #6a7d79;
-  --line: #dbe0d6;
-  --line-2: #c3cabc;
-  --accent: #12766e;
-  --accent-deep: #0d5a54;
+  --ink: #133e62;
+  --ink-soft: #3f6482;
+  --ink-faint: #566f86;
+  --line: #dbe4ec;
+  --line-2: #c3d2de;
+  --accent: #133e62;
+  --accent-deep: #0e2e49;
   --accent-ink: #ffffff;
-  --accent-text: #0f635c;
-  --accent-soft: rgba(18, 118, 110, .08);
-  --accent-ring: rgba(18, 118, 110, .34);
-  --coral: #fe6b5f;
-  --coral-deep: #e4554a;
-  --coral-soft: rgba(254, 107, 95, .13);
-  --logo-body: #12766e;
-  --brass: #b08a2e;
-  --olive: #5c6b4a;
-  --green: #12766e;
-  --green-soft: rgba(18, 118, 110, .10);
-  --red: #b3352a;
-  --red-soft: rgba(179, 53, 42, .09);
-  --dot: rgba(11, 31, 30, .055);
+  --accent-text: #2b5f82;
+  --accent-soft: rgba(73, 134, 167, .10);
+  --accent-ring: rgba(43, 95, 130, .35);
+  --accent-2: #4986a7;
+  --accent-2-deep: #3c7291;
+  --accent-2-soft: rgba(73, 134, 167, .14);
+  --accent-3: #6eacc9;
+  --logo-body: #133e62;
+  --logo-fold: #6eacc9;
+  --mark-1: #82bad0;
+  --mark-2: #4f8fae;
+  --mark-3: #2b5f82;
+  --fold-1: #5e97b4;
+  --fold-2: #2f688c;
+  --green: #157a63;
+  --green-soft: rgba(21, 122, 99, .10);
+  --red: #b23a2e;
+  --red-soft: rgba(178, 58, 46, .09);
+  --amber: #8a6a1f;
+  --amber-soft: rgba(138, 106, 31, .10);
+  --dot: rgba(19, 62, 98, .055);
 }
 html[data-theme="light"] body { background-color: var(--paper); color: var(--ink); }
 html[data-theme="light"] .nav { background: var(--paper); border-bottom-color: var(--line); }
@@ -37,43 +44,49 @@ html[data-theme="light"] .receipt { background: var(--card); }
 html[data-theme="light"] .result-card { background: var(--card); border-color: var(--line); }
 html[data-theme="light"] .footer { border-top-color: var(--line); }
 
-/* ---------- dark: the same paper, at night ---------- */
+/* ---------- dark: the same page, in navy ---------- */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0b1f1e;
-  --paper-2: #0f2a27;
-  --card: #123330;
-  --ink: #f7f5ec;
-  --ink-soft: #b9c8c4;
-  --ink-faint: #8c9d99;
-  --line: #1d3c39;
-  --line-2: #2a4d49;
-  --accent: #2f9d92;
-  --accent-deep: #3fb3a6;
-  --accent-ink: #04211f;
-  --accent-text: #59c3b6;
-  --accent-soft: rgba(47, 157, 146, .14);
-  --accent-ring: rgba(47, 157, 146, .42);
-  --coral: #ff7c70;
-  --coral-deep: #ff9188;
-  --coral-soft: rgba(255, 124, 112, .16);
-  --logo-body: #f7f5ec;
-  --brass: #c9a24a;
-  --olive: #8f9b6d;
-  --green: #5cc4a8;
-  --green-soft: rgba(92, 196, 168, .12);
-  --red: #ff8a7d;
-  --red-soft: rgba(255, 138, 125, .12);
+  --paper: #0a1a26;
+  --paper-2: #0f2533;
+  --card: #112c3c;
+  --ink: #edf3f8;
+  --ink-soft: #b7cbd8;
+  --ink-faint: #93adbe;
+  --line: #1e3a4c;
+  --line-2: #2b4e64;
+  --accent: #6eacc9;
+  --accent-deep: #87c0d8;
+  --accent-ink: #081824;
+  --accent-text: #8fc6dd;
+  --accent-soft: rgba(110, 172, 201, .15);
+  --accent-ring: rgba(110, 172, 201, .42);
+  --accent-2: #8fc6dd;
+  --accent-2-deep: #a6d3e5;
+  --accent-2-soft: rgba(110, 172, 201, .16);
+  --accent-3: #6eacc9;
+  --logo-body: #edf3f8;
+  --logo-fold: #6eacc9;
+  --mark-1: #a3d3e4;
+  --mark-2: #67a8c5;
+  --mark-3: #41809f;
+  --fold-1: #74afc9;
+  --fold-2: #3d7b9f;
+  --green: #59c7a6;
+  --green-soft: rgba(89, 199, 166, .12);
+  --red: #ff9486;
+  --red-soft: rgba(255, 148, 134, .12);
   --amber: #d9b463;
   --amber-soft: rgba(217, 180, 99, .12);
-  --dot: rgba(247, 245, 236, .05);
+  --dot: rgba(237, 243, 248, .05);
 }
 html[data-theme="dark"] body { background-color: var(--paper); color: var(--ink); }
 html[data-theme="dark"] .nav { background: var(--paper); }
 html[data-theme="dark"] .logo-split { stroke: var(--paper); }
 html[data-theme="dark"] .mini-receipt { background: var(--card); }
-html[data-theme="dark"] .avatar { color: #17140d; }
-html[data-theme="dark"] .seg-btn.active { background: var(--ink); color: #17140d; }
+/* avatars are solid navy-family tiles: the initial goes light on dark, dark on light */
+html[data-theme="dark"] .avatar { color: #0a1a26; }
+html[data-theme="dark"] .seg-btn.active { background: var(--ink); color: #0a1a26; }
 html[data-theme="dark"] .crop-stage img { border: 1px solid var(--line); }
 html[data-theme="dark"] .qr-box img { background: #fff; }
 

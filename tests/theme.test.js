@@ -14,7 +14,7 @@ const theme = read('public/theme.js');
 test('light theme redefines the palette on the root element', () => {
   const block = patch.slice(patch.indexOf('html[data-theme="light"] {'));
   assert.ok(block.length > 0, 'a light theme block exists');
-  for (const v of ['--paper', '--paper-2', '--ink', '--ink-soft', '--line', '--line-2', '--card', '--brass', '--olive', '--dot']) {
+  for (const v of ['--paper', '--paper-2', '--ink', '--ink-soft', '--ink-faint', '--line', '--line-2', '--card', '--accent', '--accent-text', '--logo-body', '--dot']) {
     assert.match(block, new RegExp(v + '\\s*:'), 'light theme sets ' + v);
   }
 });

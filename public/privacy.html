@@ -7,42 +7,52 @@
 <meta name="description" content="What BillBarabar stores, what it sends, and what it never does. No account, no analytics, no server copy of your bill." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<meta name="theme-color" content="#faf9f4" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<meta name="theme-color" content="#f7f9fb" />
 <style>
   :root {
-    --paper: #0b1f1e; --card: #123330; --ink: #f7f5ec; --soft: #b9c8c4; --faint: #8c9d99;
-    --accent: #2f9d92; --accent-text: #7fd7cc; --coral: #ff7c70; --line: #1d3c39;
-    --logo-body: #f7f5ec; --code-bg: rgba(47,157,146,.18);
+    color-scheme: light;
+    --paper: #f7f9fb; --paper-2: #edf2f6; --card: #ffffff;
+    --ink: #133e62; --soft: #3f6482; --faint: #566f86;
+    --line: #dbe4ec;
+    --accent: #133e62; --accent-text: #2b5f82; --accent-2: #4986a7;
+    --logo-body: #133e62; --logo-fold: #6eacc9;
+    --code-bg: rgba(73, 134, 167, .12);
   }
-  @media (prefers-color-scheme: light) {
+  @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #faf9f4; --card: #ffffff; --ink: #0b1f1e; --soft: #3d5350; --faint: #6a7d79;
-      --accent: #12766e; --accent-text: #0f635c; --coral: #fe6b5f; --line: #dbe0d6;
-      --logo-body: #12766e; --code-bg: rgba(18,118,110,.09);
+      color-scheme: dark;
+      --paper: #0a1a26; --paper-2: #0f2533; --card: #112c3c;
+      --ink: #edf3f8; --soft: #b7cbd8; --faint: #93adbe;
+      --line: #1e3a4c;
+      --accent: #6eacc9; --accent-text: #8fc6dd; --accent-2: #6eacc9;
+      --logo-body: #edf3f8; --logo-fold: #6eacc9;
+      --code-bg: rgba(110, 172, 201, .18);
     }
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--paper); color: var(--ink);
-    font: 16px/1.65 "Mukta", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font: 16px/1.68 "Quicksand", ui-rounded, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
     padding: 0 20px 72px;
   }
   .wrap { max-width: 720px; margin: 0 auto; }
   header.top { display: flex; align-items: center; gap: 11px; padding: 26px 0 18px; border-bottom: 1px solid var(--line); }
   .mark { display: block; flex: 0 0 auto; }
   .mark .logo-body { fill: var(--logo-body); }
-  .mark .logo-bar { fill: var(--coral); }
-  .name { font-family: "Bricolage Grotesque", "Mukta", system-ui, sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; }
-  .name i { font-style: normal; color: var(--coral); }
-  h1 { font-family: "Bricolage Grotesque", "Mukta", system-ui, sans-serif; font-size: clamp(1.8rem, 5vw, 2.5rem); letter-spacing: -.03em; line-height: 1.08; margin: 34px 0 8px; }
+  .mark .logo-fold { fill: var(--logo-fold); }
+  .name { font-family: "Quicksand", ui-rounded, system-ui, sans-serif; font-size: 1.12rem; font-weight: 700; letter-spacing: -.02em; }
+  .name i { font-style: normal; color: var(--accent-text); }
+  h1 { font-family: "Quicksand", ui-rounded, system-ui, sans-serif; font-size: clamp(1.85rem, 5vw, 2.5rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; margin: 34px 0 8px; }
   .lede { color: var(--soft); margin: 0 0 28px; font-size: 1.06rem; }
-  h2 { font-size: 1.12rem; letter-spacing: -.01em; margin: 34px 0 10px; }
+  h2 { font-size: 1.14rem; font-weight: 700; letter-spacing: -.01em; margin: 34px 0 10px; }
   p, li { color: var(--soft); }
   ul { padding-left: 20px; }
   li { margin: 7px 0; }
-  li b, p b { color: var(--ink); font-weight: 650; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+  li b, p b { color: var(--ink); font-weight: 700; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
   .card p:first-child { margin-top: 0; }
   .card p:last-child { margin-bottom: 0; }
   code { background: var(--code-bg); color: var(--accent-text); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
@@ -53,14 +63,31 @@
 </style>
 </head>
 <body>
+<svg class="bb-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="bbMark" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--mark-1, #82bad0)"/>
+      <stop offset=".42" stop-color="var(--mark-2, #4f8fae)"/>
+      <stop offset="1" stop-color="var(--mark-3, #2b5f82)"/>
+    </linearGradient>
+    <linearGradient id="bbFold" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="var(--fold-1, #5e97b4)"/>
+      <stop offset="1" stop-color="var(--fold-2, #2f688c)"/>
+    </linearGradient>
+  </defs>
+  <symbol id="bb-logo" viewBox="0 0 290 312">
+    <path fill="none" stroke="url(#bbMark)" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"
+          d="M74 17h127.5a71 71 0 0 1 49.5 122c7 13 7 27 0 40a68.25 68.25 0 0 1-46.75 116.5H16.5"/>
+    <path fill="none" stroke="url(#bbMark)" stroke-width="33" stroke-linecap="round" d="M16.5 80v215.5"/>
+    <rect x="79" y="114" width="118" height="31" rx="15.5" fill="url(#bbMark)"/>
+    <rect x="79" y="170" width="118" height="31" rx="15.5" fill="url(#bbMark)"/>
+    <path fill="url(#bbFold)" d="M74 17H13a13 13 0 0 0-13 13v52.5Z"/>
+  </symbol>
+</svg>
 <div class="wrap">
 
   <header class="top">
-    <svg class="mark" viewBox="0 0 64 71" width="24" height="27" aria-hidden="true" focusable="false">
-      <path class="logo-body" d="M12 11a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v29l-6.667-6-6.667 6-6.666-6-6.667 6-6.667-6-6.666 6z"/>
-      <rect class="logo-bar" x="12" y="46" width="40" height="7.5" rx="3.75"/>
-      <rect class="logo-bar" x="12" y="59.5" width="40" height="7.5" rx="3.75"/>
-    </svg>
+    <svg class="mark" viewBox="0 0 290 312" width="24" height="26" aria-hidden="true" focusable="false"><use href="#bb-logo"/></svg>
     <div class="name">Bill<i>Barabar</i></div>
   </header>
 
@@ -78,10 +105,10 @@
 
   <h2>What leaves your device</h2>
   <div class="card">
-    <p><b>A bill photo, when AI scanning is on.</b> It is sent to BillBarabar's own serverless function, which forwards it to a vision model (Google Gemini) to be read. Only the photo is sent: no names, no people, no amounts you typed, nothing from a saved bill.</p>
+    <p><b>A bill photo, when AI scanning is on.</b> It is sent to BillBarabar's own serverless function, which forwards it to a vision model to be read. Only the photo is sent: no names, no people, no amounts you typed, nothing from a saved bill.</p>
     <p>BillBarabar does not store the photo and has no bucket or database to store it in. The API key lives on the server, never in the browser.</p>
   </div>
-  <p><b>One honest caveat:</b> the model runs on a free tier, and free-tier providers may use submitted content to improve their services. If that matters for a particular bill, switch AI scanning off before you scan.</p>
+  <p><b>One honest caveat:</b> the model may run on a free tier, and free-tier providers may use submitted content to improve their services. If that matters for a particular bill, switch AI scanning off before you scan.</p>
   <p><b>Voice input</b> uses the browser's own speech recognition (Web Speech API). On most browsers that speech is processed by the browser vendor's online service under their terms, not by BillBarabar. Typing and photo text never go through it.</p>
   <p><b>If AI scanning is off</b>, the photo is read with Tesseract on your device. The image never leaves the page. Library files for that on-device reader and for QR codes are fetched from a public CDN on first use.</p>
 

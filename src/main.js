@@ -27,7 +27,7 @@ import {
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
-const COLORS = ['#e7b72e', '#b7bd3a', '#7fb069', '#d08c1e', '#9aa22b', '#c2b280', '#8fa31e', '#e3c567'];
+const COLORS = ['#133e62', '#2b5f82', '#2f6b7a', '#157a63', '#8a6a1f', '#96382c', '#5b4a8a', '#7a3f6a'];
 
 // ---------- state ----------
 // v:3, a bill saved by an older version is discarded on load (it could hold wrong
