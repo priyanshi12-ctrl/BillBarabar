@@ -29,30 +29,63 @@
     try { localStorage.setItem(KEY, theme); } catch (e) {}
   }
 
-  // the walk from one palette to the other, and the switch turning over as it flips
-  var FADE = 400;
-  var fadeTimer = 0;
+  // ---------- the walk from one palette to the other ----------
+  // A transition on every element was the wrong tool here. The page background is a gradient,
+  // and a gradient cannot be transitioned, so it flipped in a single frame while the ink faded
+  // in over 380 ms: for about a tenth of a second the screen was dark text on a dark page. The
+  // palette now changes behind one whole-page cross-fade, so no frame ever shows a half-theme.
+  // Same-document View Transitions where the browser has them, a short opaque veil where it
+  // does not, and a plain instant flip when motion is not welcome.
+  var SPIN = 520;
+  var settleTimer = 0;
   function calm() {
     try {
       return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     } catch (e) { return false; }
   }
   function settle() {
-    root.classList.remove('theme-fade');
     root.classList.remove('theme-spin');
+    root.classList.remove('theme-vt');
+  }
+  function flip(next) {
+    var change = function () { paint(next); remember(next); };
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(settle, SPIN + 400);
+
+    if (calm()) { settle(); change(); return; }
+
+    if (typeof document.startViewTransition === 'function') {
+      root.classList.add('theme-vt');
+      var vt;
+      try { vt = document.startViewTransition(change); } catch (e) { root.classList.remove('theme-vt'); change(); return; }
+      // the switch turns over after the cross-fade, not during it: the browser is showing a
+      // still picture of the new page while it fades, so anything animating underneath is hidden
+      var done = function () { root.classList.remove('theme-vt'); root.classList.add('theme-spin'); };
+      try { vt.finished.then(done, done); } catch (e) { window.setTimeout(done, SPIN); }
+      return;
+    }
+
+    root.classList.add('theme-spin');
+
+    // the veil: one opaque sheet over the page, the palette swaps behind it, then it lifts
+    var veiling = document.createElement('div');
+    veiling.className = 'theme-veil';
+    veiling.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(veiling);
+    void veiling.offsetHeight; // let opacity 0 land before the fade starts
+    veiling.classList.add('on');
+    window.setTimeout(function () {
+      change();
+      veiling.classList.remove('on');
+      window.setTimeout(function () {
+        if (veiling.parentNode) veiling.parentNode.removeChild(veiling);
+      }, 260);
+    }, 170);
   }
 
   paint(current());
   if (!btn) return;
   btn.addEventListener('click', function () {
-    var next = current() === 'light' ? 'dark' : 'light';
-    if (!calm()) {
-      root.classList.add('theme-fade');
-      root.classList.add('theme-spin');
-      window.clearTimeout(fadeTimer);
-      fadeTimer = window.setTimeout(settle, FADE);
-    }
-    paint(next);
-    remember(next);
+    flip(current() === 'light' ? 'dark' : 'light');
   });
 })();

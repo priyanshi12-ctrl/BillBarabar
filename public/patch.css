@@ -126,14 +126,26 @@ html body .footer { background: transparent; }
 /* ---------- switching light and dark ----------
    Every colour on the page walks to the new palette instead of snapping. theme.js adds the class
    for the length of the walk only, so hover and focus states stay instant the rest of the time. */
-html.theme-fade,
-html.theme-fade *,
-html.theme-fade *::before,
-html.theme-fade *::after {
-  transition: background-color .38s ease, border-color .38s ease, color .38s ease,
-              fill .38s ease, stroke .38s ease, opacity .38s ease,
-              box-shadow .38s ease, outline-color .38s ease !important;
+/* ---------- the walk from light to dark ----------
+   One cross-fade for the whole page, never a colour transition on individual elements. The page
+   background is a gradient, and a gradient cannot be transitioned: it flipped in a single frame
+   while the ink faded in over .38 s, so for a moment the page was dark text on a dark page.
+   View Transitions run this natively; the veil is the fallback and the only thing that fades. */
+html.theme-vt::view-transition-old(root) { animation: theme-away .34s ease both; }
+html.theme-vt::view-transition-new(root) { animation: theme-come .34s ease both; }
+@keyframes theme-away { from { opacity: 1; } to { opacity: 0; } }
+@keyframes theme-come { from { opacity: 0; } to { opacity: 1; } }
+
+.theme-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity .17s linear;
 }
+.theme-veil.on { opacity: 1; }
 /* the switch itself turns over as it flips */
 html.theme-spin .theme-toggle svg,
 html.theme-spin .lp-theme svg {

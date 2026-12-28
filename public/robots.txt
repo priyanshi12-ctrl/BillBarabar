@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# the tool itself has nothing to index beyond the landing page,
+# and the payment hand-off page is per-bill
+Disallow: /api/
+Disallow: /pay.html
+
+Sitemap: https://billbarabar.vercel.app/sitemap.xml

@@ -1,7 +1,7 @@
 // BillBarabar service worker, network-first with cache fallback.
 // Bump CACHE whenever the shell changes so old copies are purged.
-const CACHE = 'billbarabar-v4';
-const CORE = ['/', '/app.html', '/favicon.svg', '/logo.svg', '/icon-192.png', '/manifest.webmanifest', '/pay.html', '/styles.css', '/patch.css', '/landing.css', '/landing.js', '/theme.js'];
+const CACHE = 'billbarabar-v5';
+const CORE = ['/', '/app.html', '/favicon.svg', '/logo.svg', '/icon-192.png', '/manifest.webmanifest', '/pay.html', '/privacy.html', '/terms.html', '/styles.css', '/patch.css', '/landing.css', '/landing.js', '/theme.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

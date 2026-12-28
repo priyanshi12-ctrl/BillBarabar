@@ -1026,33 +1026,54 @@ html.rc-hero .lp-scan.in { opacity: 1; transform: none; }
 html.rc-hero .lp-scan.in { transition-delay: .18s; }
 .lp-lap, .lp-scan { transition: opacity .7s var(--ease), transform .7s var(--ease); }
 
-/* ---------- 1180: the laptop gets tighter, the card stops floating ---------- */
+/* ---------- 1100: one column, and the card docks to the laptop's left ----------
+   On a wide screen the photo card floats in the margin to the left of the machine and overlaps
+   only the bezel. There is no margin here, so the pair becomes a two-column grid: the card takes
+   its own width, the laptop takes the rest, and a -18px pull keeps the same small overlap. The
+   card stays a compact chip — thumbnail, then the three lines beside it — so it reads as a badge
+   clipped to the laptop instead of a banner stacked above it. */
 @media (max-width: 1100px) {
-  .lp-hero { grid-template-columns: minmax(0, 1fr); padding-inline: var(--pad); }
-  .lp-hero-r { margin-right: 0; }
-  .lp-scan {
-    position: static;
-    order: -1;
-    align-self: flex-start;
-    width: auto;
-    max-width: 300px;
-    margin: 0 auto 18px;
+  .lp-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--pad);
+    gap: 30px;
+  }
+  .lp-hero-r {
     display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    margin-right: 0;
+  }
+  .lp-scan {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    grid-column: 1;
+    grid-row: 1;
+    width: 214px;
+    margin: 0 -18px 0 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
     grid-template-areas: "shot kicker" "shot value" "shot sub";
     align-items: center;
-    gap: 2px 12px;
-    padding: 11px 14px;
+    gap: 0 10px;
+    padding: 10px 12px;
   }
-  .lp-shot { grid-area: shot; }
-  .lp-scan-k { grid-area: kicker; margin: 0; align-self: end; }
-  .lp-scan-v { grid-area: value; margin: 1px 0 0; align-self: start; }
-  .lp-scan-s { grid-area: sub; margin: 0; }
-  .lp-hero-r { display: flex; flex-direction: column; }
+  .lp-shot { grid-area: shot; padding: 5px; }
+  .lp-scan-k { grid-area: kicker; margin: 0; align-self: end; font-size: .68rem; }
+  .lp-scan-v { grid-area: value; margin: 1px 0 0; align-self: start; font-size: .82rem; }
+  .lp-scan-s { grid-area: sub; margin: 0; font-size: .56rem; }
+  .lp-lap { grid-column: 2; grid-row: 1; width: 100%; max-width: none; margin: 0; }
 }
 
-@media (max-width: 1180px) {
+/* the two-column hero only narrows while there are still two columns: below 1100 the pairing
+   rule above owns the layout, and a later block must not put the columns back */
+@media (min-width: 1101px) and (max-width: 1180px) {
   .lp-hero { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); }
+}
+@media (max-width: 1180px) {
   .lp-links { gap: 18px; font-size: .9rem; }
 }
 
@@ -1063,7 +1084,7 @@ html.rc-hero .lp-scan.in { transition-delay: .18s; }
     gap: 34px;
     padding-top: 34px;
   }
-  .lp-lap { max-width: 560px; margin-inline: auto; }
+  .lp-lap { max-width: 760px; }
 
   .lp-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1138,6 +1159,23 @@ html.rc-hero .lp-scan.in { transition-delay: .18s; }
   .lp-foot-in { flex-direction: column; }
 }
 
+/* ---------- 560: the chip gets smaller so the laptop keeps the width ---------- */
+@media (max-width: 560px) {
+  .lp-scan {
+    width: 132px;
+    margin-right: -18px;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 0 7px;
+    padding: 8px 9px;
+    border-radius: 11px;
+    overflow: hidden;
+  }
+  .lp-shot { padding: 3px; }
+  .lp-scan-k { font-size: .56rem; letter-spacing: 0; white-space: nowrap; }
+  .lp-scan-v { font-size: .72rem; margin-top: 0; white-space: nowrap; }
+  .lp-scan-s { font-size: .47rem; white-space: nowrap; }
+}
+
 /* ---------- 460: the laptop drops to essentials ---------- */
 @media (max-width: 460px) {
   .lp-page { border-radius: 12px; }
@@ -1146,7 +1184,6 @@ html.rc-hero .lp-scan.in { transition-delay: .18s; }
   .lp-btn-lg { width: 100%; }
   .lp-lid { padding: 7px 7px 8px; border-radius: 12px 12px 3px 3px; }
   .lp-cam { width: 62px; height: 11px; }
-  .lp-scan { max-width: none; width: 100%; }
   .lp-safety-r { font-size: .84rem; }
 }
 
