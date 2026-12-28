@@ -22,15 +22,19 @@ body.landing {
   --line-2: #c9d6e1;
   --navy: #133e62;
   --accent-2: #357f9e;
-  --mark-1: #82bad0;
-  --mark-2: #4f8fae;
-  --mark-3: #2b5f82;
-  --fold-1: #5e97b4;
-  --fold-2: #2f688c;
+  --mark-1: #94c6da;
+  --mark-2: #4f92b5;
+  --mark-3: #2b62a1;
+  --fold-1: #7fbbd1;
+  --fold-2: #559bbb;
+  --fold-3: #3c78a5;
   --chrome: #eceff3;
   --chrome-ink: #6b7c8b;
-  --deck-1: #e2e9ef;
-  --deck-2: #c2d0db;
+  --deck-1: #f7fafc;
+  --deck-2: #9dabb9;
+  --deck-hi: rgba(255, 255, 255, .95);
+  --deck-lo: rgba(9, 20, 28, .24);
+  --deck-drop: rgba(13, 44, 69, .7);
 
   --shadow-card: 0 1px 2px rgba(13, 44, 69, .05), 0 22px 60px -46px rgba(13, 44, 69, .55);
   --shadow-lift: 0 2px 4px rgba(13, 44, 69, .07), 0 34px 70px -44px rgba(13, 44, 69, .5);
@@ -54,15 +58,19 @@ html[data-theme="dark"] body.landing {
   --line-2: #264454;
   --navy: #6eacc9;
   --accent-2: #85c3dc;
-  --mark-1: #a3d3e4;
-  --mark-2: #67a8c5;
-  --mark-3: #41809f;
-  --fold-1: #74afc9;
-  --fold-2: #3d7b9f;
+  --mark-1: #a8d6e8;
+  --mark-2: #61a6c8;
+  --mark-3: #3974af;
+  --fold-1: #9dcfe1;
+  --fold-2: #5fa1c1;
+  --fold-3: #4480ad;
   --chrome: #16252f;
   --chrome-ink: #8ba4b4;
-  --deck-1: #223744;
-  --deck-2: #152531;
+  --deck-1: #405d72;
+  --deck-2: #111e29;
+  --deck-hi: rgba(255, 255, 255, .16);
+  --deck-lo: rgba(0, 0, 0, .55);
+  --deck-drop: rgba(0, 0, 0, .85);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, .3), 0 22px 60px -46px rgba(0, 0, 0, .8);
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, .4), 0 34px 70px -44px rgba(0, 0, 0, .9);
   background: radial-gradient(1200px 600px at 12% -10%, #123a52 0%, transparent 60%), var(--table);
@@ -97,7 +105,7 @@ html[data-theme="dark"] body.landing {
   border-bottom: 1px solid var(--line);
 }
 .lp-nav-in {
-  max-width: 1560px;
+  max-width: var(--lpw);
   margin-inline: auto;
   padding-inline: var(--pad);
   min-height: 74px;
@@ -144,7 +152,7 @@ html[data-theme="dark"] body.landing {
 .lp-nav-end { display: flex; align-items: center; gap: 10px; flex: none; }
 
 .lp-theme {
-  width: 36px; height: 36px;
+  width: 38px; height: 38px;
   display: grid; place-items: center;
   background: transparent;
   border: 1px solid var(--line);
@@ -209,15 +217,13 @@ html[data-theme="dark"] .lp-btn-light { color: #0e2e49; }
 /* ---------- hero ---------- */
 .lp-hero {
   display: grid;
-  grid-template-columns: minmax(0, .99fr) minmax(0, 1.01fr);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
   gap: clamp(24px, 3.4vw, 48px);
   align-items: center;
-  padding: clamp(40px, 5vw, 76px) 0 clamp(56px, 6vw, 92px) var(--pad);
-  max-width: 1560px;
+  padding: clamp(40px, 5vw, 76px) var(--pad) clamp(56px, 6vw, 92px);
+  max-width: var(--lpw);
   margin-inline: auto;
 }
-/* the laptop runs to the card's right edge, the way a product shot is cropped */
-.lp-hero-r { margin-right: -2px; }
 
 .lp-badge {
   display: inline-flex;
@@ -248,7 +254,7 @@ html[data-theme="dark"] .lp-btn-light { color: #0e2e49; }
 
 .lp-lede {
   margin: 22px 0 0;
-  max-width: 41ch;
+  max-width: min(41ch, 100%);
   font-size: 1.04rem;
   line-height: 1.62;
   color: var(--ink-soft);
@@ -260,20 +266,23 @@ html[data-theme="dark"] .lp-btn-light { color: #0e2e49; }
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 4px 10px;
   margin: 18px 0 0;
   font-size: .82rem;
   color: var(--ink-faint);
 }
-.lp-trust i {
-  width: 3px; height: 3px; border-radius: 50%;
-  background: var(--line-2);
+.lp-trust span { white-space: nowrap; }
+.lp-trust span + span::before {
+  content: "·";
+  margin-right: 10px;
+  color: var(--line-2);
 }
 
 /* ---------- the laptop ---------- */
 .lp-hero-r { position: relative; min-width: 0; }
 
 .lp-lap {
+  position: relative;
   width: 100%;
   max-width: 720px;
   margin-left: auto;
@@ -281,18 +290,19 @@ html[data-theme="dark"] .lp-btn-light { color: #0e2e49; }
 }
 .lp-lid {
   position: relative;
-  background: #0c1a24;
-  padding: 10px 10px 12px;
-  border-radius: 16px 16px 4px 4px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 40px 70px -46px rgba(8, 26, 40, .85);
+  background: linear-gradient(180deg, #33434f 0%, #1a2833 7%, #101c25 55%, #0a131a 100%);
+  padding: 9px 9px 11px;
+  border-radius: 15px 15px 4px 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 0 1px rgba(255, 255, 255, .09),
+              inset 0 -1px 0 rgba(0, 0, 0, .7), 0 40px 70px -46px rgba(8, 26, 40, .85);
 }
 .lp-cam {
   position: absolute;
   top: 0; left: 50%;
   transform: translateX(-50%);
-  width: 86px; height: 15px;
-  background: #0c1a24;
-  border-radius: 0 0 9px 9px;
+  width: 72px; height: 12px;
+  background: #0a151d;
+  border-radius: 0 0 8px 8px;
   z-index: 2;
 }
 html[data-theme="dark"] .lp-lid {
@@ -304,9 +314,19 @@ html[data-theme="dark"] .lp-cam { background: #1a2b36; }
 html[data-theme="dark"] .lp-screen { box-shadow: inset 0 0 0 1px rgba(140, 180, 204, .14); }
 
 .lp-screen {
+  position: relative;
   background: var(--card);
-  border-radius: 7px;
+  border-radius: 4px;
   overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .04);
+}
+/* a breath of glass, so the screen is not a flat rectangle */
+.lp-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(122deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .025) 24%, transparent 42%);
 }
 
 /* browser chrome */
@@ -521,19 +541,42 @@ html[data-theme="dark"] .lp-pay { color: #081824; }
 /* the deck under the screen */
 .lp-deck {
   position: relative;
-  height: 13px;
-  margin: 0 -3.2%;
-  background: linear-gradient(var(--deck-1), var(--deck-2));
-  border-radius: 2px 2px 10px 10px;
-  box-shadow: 0 22px 26px -20px rgba(13, 44, 69, .55);
+  height: 28px;
+  margin: 0 -2.6%;
+  background: linear-gradient(180deg, var(--deck-1) 0%, var(--deck-2) 100%);
+  border-radius: 2px 2px 11px 11px;
+  box-shadow: inset 0 1.5px 0 var(--deck-hi), inset 0 -2px 0 var(--deck-lo),
+              0 30px 34px -24px var(--deck-drop);
+}
+/* the hinge: the lid sits into the deck, so a shadow, not a seam */
+.lp-deck::before {
+  content: "";
+  position: absolute;
+  top: -5px; left: 2%; right: 2%;
+  height: 6px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(#0a141b, rgba(10, 20, 27, 0));
 }
 .lp-notch {
   position: absolute;
   top: 0; left: 50%;
   transform: translateX(-50%);
-  width: 70px; height: 5px;
-  background: var(--line-2);
-  border-radius: 0 0 6px 6px;
+  width: 90px; height: 7px;
+  background: linear-gradient(var(--deck-2), var(--line-2));
+  border-radius: 0 0 8px 8px;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .18);
+}
+/* a soft contact shadow on the table under the machine */
+.lp-lap::after {
+  content: "";
+  position: absolute;
+  left: 3%; right: 3%;
+  bottom: -26px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(13, 44, 69, .3), transparent 76%);
+  filter: blur(3px);
+  pointer-events: none;
 }
 
 /* the photo card that sits in front of the laptop */
@@ -588,7 +631,7 @@ html[data-theme="dark"] .lp-shot { background: #0c1e2b; }
   background: var(--tint);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding: clamp(52px, 6vw, 84px) 0 clamp(56px, 6vw, 88px);
+  padding: clamp(54px, 6vw, 84px) 0;
 }
 .lp-how h2, .lp-feat h2, .lp-safety h2, .lp-cta h2 {
   margin: 0;
@@ -629,7 +672,7 @@ html[data-theme="dark"] .lp-shot { background: #0c1e2b; }
 }
 .lp-steps li:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--line-2); }
 .lp-ic {
-  width: 46px; height: 46px;
+  width: 48px; height: 48px;
   display: grid; place-items: center;
   margin: 0 auto 14px;
   border-radius: 13px;
@@ -652,7 +695,7 @@ html[data-theme="dark"] .lp-ic { background: rgba(110, 172, 201, .14); color: #9
 .lp-steps q { font-style: italic; }
 
 /* ---------- features ---------- */
-.lp-feat { padding: clamp(54px, 6.4vw, 88px) 0 clamp(56px, 6vw, 84px); }
+.lp-feat { padding: clamp(54px, 6vw, 84px) 0; }
 .lp-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -762,7 +805,7 @@ html[data-theme="dark"] .lp-ic { background: rgba(110, 172, 201, .14); color: #9
 .art-trip b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* feature 3: bank to phone */
-.lp-art-upi { display: flex; align-items: center; gap: 12px; }
+.lp-art-upi { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .art-tile {
   width: 60px; height: 60px;
   display: grid; place-items: center;
@@ -780,7 +823,7 @@ html[data-theme="dark"] .art-tile { color: #9fd0e4; }
   background: var(--tint);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding: clamp(50px, 6vw, 80px) 0;
+  padding: clamp(54px, 6vw, 84px) 0;
 }
 .lp-safety-in {
   display: grid;
@@ -885,6 +928,16 @@ html[data-theme="dark"] .h-ic.hi { background: rgba(196, 158, 74, .18); color: #
   font-size: .84rem;
   color: var(--ink-faint);
 }
+.lp-foot-brand .lp-foot-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: .8rem;
+}
+.lp-foot-meta a { color: var(--ink-soft); text-decoration: none; }
+.lp-foot-meta a:hover { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.lp-foot-meta span { color: var(--line-2); }
 .lp-foot-cols {
   display: flex;
   gap: clamp(36px, 6vw, 84px);
@@ -981,6 +1034,8 @@ html.rc-hero .lp-scan.in { transition-delay: .18s; }
 
 /* ---------- 700: nav simplifies ---------- */
 @media (max-width: 700px) {
+  .lp-trust { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .lp-trust span + span::before { content: none; }
   .lp-nav-in { min-height: 64px; gap: 12px; }
   .lp-links { display: none; }
   .lp-word { font-size: 1.14rem; }

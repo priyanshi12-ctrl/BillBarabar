@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/minify-css.mjs",
+    "build": "node scripts/brand.mjs && vite build && node scripts/minify-css.mjs",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js"
   },
