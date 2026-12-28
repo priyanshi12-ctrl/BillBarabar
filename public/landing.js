@@ -28,6 +28,25 @@
     root.classList.remove('rc-hero');
   }
 
+  // The laptop screen is drawn once at 700 px wide and then scaled to fit, so the mock inside it
+  // never reflows (unscaled, a phone stacks the bill lines and the machine turns into a slab).
+  var fit = lap && lap.querySelector('.lp-fit');
+  var scr = fit && fit.parentNode;
+
+  function fitLaptop() {
+    if (!fit || !scr) return;
+    var w = scr.clientWidth;
+    if (!w) return;
+    var k = w / 700;
+    lap.classList.add('is-fitted');
+    fit.style.transform = 'scale(' + k.toFixed(4) + ')';
+    scr.style.height = Math.round(fit.offsetHeight * k) + 'px';
+  }
+
+  fitLaptop();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLaptop);
+  window.addEventListener('resize', fitLaptop, { passive: true });
+
   var items = [].slice.call(document.querySelectorAll('[data-rv]'));
 
   if (reduce || !('IntersectionObserver' in window)) {
