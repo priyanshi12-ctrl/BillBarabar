@@ -1696,3 +1696,11 @@ window.__hs = true;
 window.__hsPhoto = { read: runOcr, pick: pickPhoto, setDeviceReader: (fn) => { deviceReader = fn; } }; window.__hsStateVersion = STATE_V; window.__hsStorageKey = STORAGE_KEY;
 try { sessionStorage.removeItem('hsr'); } catch {}
 init();
+
+// The skeleton has done its job. The workspace is at full opacity before the booting class comes
+// off, so the handover is the skeleton fading out over the drawn tool, never a blank frame.
+(function ready() {
+  const ws = document.getElementById('workspace');
+  if (ws) ws.classList.add('in');
+  window.requestAnimationFrame(() => document.documentElement.classList.remove('booting'));
+})();

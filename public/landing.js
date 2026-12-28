@@ -28,6 +28,45 @@
     root.classList.remove('rc-hero');
   }
 
+  // The phone menu: three lines open a panel with the sections and the call to action, and it
+  // closes on a link, on Escape, on a tap outside, or when the bar is wide enough to show its links.
+  var nav = document.querySelector('.lp-nav');
+  var burger = document.getElementById('lpBurger');
+  var menu = document.getElementById('lpMenu');
+
+  function setMenu(open) {
+    if (!nav || !burger) return;
+    nav.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (menu) menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('is-open'));
+    });
+    if (menu) {
+      menu.addEventListener('click', function (event) {
+        if (event.target.closest && event.target.closest('a')) setMenu(false);
+      });
+    }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        burger.focus();
+      }
+    });
+    document.addEventListener('click', function (event) {
+      if (!nav.classList.contains('is-open')) return;
+      if (nav.contains(event.target)) return;
+      setMenu(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 700) setMenu(false);
+    }, { passive: true });
+  }
+
   // The laptop screen is drawn once at 700 px wide and then scaled to fit, so the mock inside it
   // never reflows (unscaled, a phone stacks the bill lines and the machine turns into a slab).
   var fit = lap && lap.querySelector('.lp-fit');

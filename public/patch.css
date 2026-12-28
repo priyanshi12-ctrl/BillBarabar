@@ -122,3 +122,97 @@ html body .footer { background: transparent; }
   body { background: #fff; }
   .workspace, .receipt, .result-card { box-shadow: none; border-color: #ccc; }
 }
+
+/* ---------- switching light and dark ----------
+   Every colour on the page walks to the new palette instead of snapping. theme.js adds the class
+   for the length of the walk only, so hover and focus states stay instant the rest of the time. */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color .38s ease, border-color .38s ease, color .38s ease,
+              fill .38s ease, stroke .38s ease, opacity .38s ease,
+              box-shadow .38s ease, outline-color .38s ease !important;
+}
+/* the switch itself turns over as it flips */
+html.theme-spin .theme-toggle svg,
+html.theme-spin .lp-theme svg {
+  animation: theme-turn .5s cubic-bezier(.32, .72, 0, 1) both;
+}
+@keyframes theme-turn {
+  from { transform: rotate(-110deg) scale(.55); opacity: .35; }
+  to   { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+/* ---------- every press answers ----------
+   The page never feels deaf: a button sinks and squeezes while the finger or the cursor is down,
+   before the click turns into a page. Drawn by the browser, so it also covers the keyboard's
+   :active and the app's own buttons. */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, [role="button"], .lp-card, .lp-steps li, .lp-cards article { touch-action: manipulation; }
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, [role="button"]):active { transform: scale(.97) !important; }
+  :where(.lp-card, .lp-steps li, .lp-cards article):active { transform: scale(.995) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, [role="button"]):active { opacity: .82; }
+}
+
+/* ---------- the skeleton the tool is born in ----------
+   app.html ships the shape of the tool in its own HTML and sets `booting` on <html> before the
+   first paint. Until main.js says it is ready, that shape is what is on screen: the card, the
+   three step tabs, the three tiles, a few rows. It fades out under the real thing. */
+.workspace { position: relative; }
+html.booting .workspace.reveal { opacity: 1; }
+.ws-skl {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(10px, 2.2vw, 18px);
+  border-radius: var(--radius);
+  background: var(--card);
+  /* above the tool's own positioned pieces, which would otherwise paint over it */
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease, visibility 0s .3s;
+}
+html.booting .ws-skl {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
+}
+/* nothing underneath is shown or clickable while the tool is still being drawn */
+html.booting .workspace > *:not(.ws-skl) { visibility: hidden; }
+.skl-bar, .skl-tiles { display: flex; gap: 10px; }
+.skl-rows { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; flex: 1; }
+.skl-bar span { flex: 1; height: 38px; border-radius: 9px; }
+.skl-h { width: 42%; height: 22px; border-radius: 7px; }
+.skl-tiles span { flex: 1; height: 96px; border-radius: 12px; }
+.skl-rows span { flex: 0 0 38px; border-radius: 9px; }
+.skl-cta { width: 46%; height: 44px; border-radius: 10px; }
+
+.skl-bar span,
+.skl-h,
+.skl-tiles span,
+.skl-rows span,
+.skl-cta {
+  /* the surfaces this file sits on are named differently in each sheet, so the chain picks
+     whichever token the page actually has */
+  --skl-base: var(--tint-2, var(--tint, var(--paper-2)));
+  --skl-sheen: var(--line-2, var(--line));
+  background: linear-gradient(100deg, var(--skl-base) 18%, var(--skl-sheen) 38%, var(--skl-base) 58%);
+  background-size: 260% 100%;
+  animation: skl-sweep 1.45s linear infinite;
+}
+@keyframes skl-sweep {
+  from { background-position: 130% 0; }
+  to { background-position: -40% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skl-bar span, .skl-h, .skl-tiles span, .skl-rows span, .skl-cta { animation: none; opacity: .85; }
+}

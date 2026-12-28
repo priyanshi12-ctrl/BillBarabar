@@ -167,6 +167,37 @@ html[data-theme="dark"] body.landing {
 html[data-theme="dark"] .lp-theme .i-sun { display: none; }
 html[data-theme="dark"] .lp-theme .i-moon { display: block; }
 
+/* ---------- the three lines, and the panel they open ----------
+   Desktop never sees any of this: above 700 px the bar keeps its links and the burger is gone. */
+.lp-burger {
+  display: none;
+  width: 42px; height: 42px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .16s var(--ease), border-color .16s var(--ease);
+}
+.lp-burger:hover { background: var(--tint); border-color: var(--line-2); }
+.lp-burger-l {
+  display: block;
+  width: 17px; height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .26s var(--ease), opacity .14s var(--ease);
+}
+.lp-burger-l + .lp-burger-l { margin-top: 4px; }
+.lp-nav.is-open .lp-burger-l:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.lp-nav.is-open .lp-burger-l:nth-child(2) { opacity: 0; }
+.lp-nav.is-open .lp-burger-l:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.lp-menu { display: none; }
+
 /* anchors land below the sticky nav */
 section[id], main [id] { scroll-margin-top: 92px; }
 
@@ -1049,8 +1080,54 @@ html.rc-hero .lp-scan.in { transition-delay: .18s; }
 @media (max-width: 700px) {
   .lp-trust { flex-direction: column; align-items: flex-start; gap: 4px; }
   .lp-trust span + span::before { content: none; }
-  .lp-nav-in { min-height: 64px; gap: 12px; }
+  .lp-nav-in { min-height: 66px; gap: 10px; }
   .lp-links { display: none; }
+  /* the bar is the mark, the switch and the lines, with room between them: the call to action
+     moves into the panel, where it gets the full width */
+  .lp-nav-end { margin-left: auto; gap: 9px; }
+  .lp-nav-end .lp-btn-sm { display: none; }
+  .lp-burger { display: flex; }
+  .lp-menu {
+    display: block;
+    overflow: hidden;
+    max-height: 0;
+    padding: 0 var(--pad);
+    background: var(--card);
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height .3s var(--ease), opacity .22s var(--ease), padding .3s var(--ease),
+                visibility 0s .3s;
+  }
+  .lp-nav.is-open .lp-menu {
+    max-height: 360px;
+    padding-bottom: 16px;
+    box-shadow: inset 0 1px 0 var(--line);
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .lp-menu-i {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 2px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .lp-menu-i::after {
+    content: "";
+    width: 7px; height: 7px;
+    border-right: 1.5px solid var(--ink-faint);
+    border-bottom: 1.5px solid var(--ink-faint);
+    transform: rotate(-45deg);
+    transition: transform .2s var(--ease), border-color .2s var(--ease);
+  }
+  .lp-menu-i:hover::after { border-color: var(--accent-2); transform: rotate(-45deg) translateX(2px); }
+  .lp-menu-cta { width: 100%; margin-top: 16px; padding: 14px 20px; }
   .lp-word { font-size: 1.14rem; }
   .lp-hero { padding-bottom: 46px; }
   .lp-steps { grid-template-columns: minmax(0, 1fr); }
