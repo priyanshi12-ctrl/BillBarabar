@@ -20,7 +20,7 @@
   } catch (e) {}
   </script>
   <title>BillBarabar: split the bill, barabar</title>
-  <meta name="description" content="Photograph the bill, say the lines out loud, or type them. BillBarabar works out what each person owes, to the paisa, and opens a UPI link with their amount already in it. No login. Bills stay in your browser." />
+  <meta name="description" content="Snap, say or type your bill, and everyone gets their exact share with a UPI link. No login. Bills stay in your browser." />
   <meta property="og:title" content="BillBarabar: split the bill, barabar" />
   <meta property="og:description" content="Photo, voice or text. Shares that add up to the printed total, and a UPI link for every person." />
   <meta property="og:type" content="website" />
@@ -104,7 +104,22 @@
           <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
         </button>
         <a class="lp-btn lp-btn-sm" href="/app.html">Get Started</a>
+        <button class="lp-burger" id="lpBurger" type="button" aria-expanded="false"
+                aria-controls="lpMenu" aria-label="Open menu">
+          <span class="lp-burger-l" aria-hidden="true"></span>
+          <span class="lp-burger-l" aria-hidden="true"></span>
+          <span class="lp-burger-l" aria-hidden="true"></span>
+        </button>
       </div>
+    </div>
+
+    <!-- the phone menu: the bar keeps the mark, the theme switch and the three lines; the sections
+         and the call to action wait in here -->
+    <div class="lp-menu" id="lpMenu" aria-hidden="true">
+      <a class="lp-menu-i" href="#how">How it works</a>
+      <a class="lp-menu-i" href="#features">Features</a>
+      <a class="lp-menu-i" href="#safety">Safety</a>
+      <a class="lp-btn lp-menu-cta" href="/app.html">Get Started</a>
     </div>
   </header>
 
@@ -119,8 +134,7 @@
         </p>
         <h1 data-rv>Split the bill,<br /><span>barabar.</span></h1>
         <p class="lp-lede" data-rv>
-          Photograph the bill, say the lines out loud, or type them in. BillBarabar works out what
-          each person owes, to the paisa, and opens a UPI link with their amount already in it.
+          Snap, say or type your bill, and everyone gets their exact share with a UPI link.
         </p>
         <a class="lp-btn lp-btn-lg" href="/app.html" data-rv>Get Started</a>
         <p class="lp-trust" data-rv><span>Free to use</span><span>No account</span><span>Bills stay in this browser</span></p>
@@ -367,8 +381,6 @@
           <p>Equal splits. Easy bills.</p>
           <p class="lp-foot-meta">
             <a href="/privacy.html">Privacy</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://github.com/priyanshi12-ctrl/HisaabSplit" rel="noopener">Source</a>
           </p>
         </div>
 

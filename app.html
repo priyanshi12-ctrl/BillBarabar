@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>try{var hsT=localStorage.getItem("hs-theme");if(hsT==="light"||hsT==="dark"){document.documentElement.setAttribute("data-theme",hsT)}else{document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
+  <script>try{var hsT=localStorage.getItem("hs-theme");if(hsT==="light"||hsT==="dark"){document.documentElement.setAttribute("data-theme",hsT)}else{document.documentElement.setAttribute("data-theme","light")}}catch(e){}
+// the tool is drawn by main.js; until it says it is ready the page wears a skeleton instead of an
+// empty card, so a slow bundle reads as a page arriving, not as a page that stalled
+document.documentElement.className += ' booting';</script>
   <title>BillBarabar: split any bill, to the paisa</title>
   <meta name="description" content="Split any bill exactly, to the paisa, by photo, voice or a typed list. Item-wise shares, UPI links and QR codes, all in the browser. No login. Printed bills read best. With AI scanning on, a bill photo is sent to a scanning service to be read; switch it off and photos are read on your device. Voice input may use your browser's online speech service." />
   <meta property="og:title" content="BillBarabar, split any bill, to the paisa" />
@@ -113,6 +116,16 @@
   <!-- THE TOOL -->
   <section class="section app-section" id="app">
     <div class="workspace reveal" id="workspace">
+
+      <!-- the shape of the tool, drawn before the tool. It is in the HTML, so it is on screen with
+           the first paint; main.js takes the booting class off the moment the app is ready. -->
+      <div class="ws-skl" aria-hidden="true">
+        <div class="skl-bar"><span></span><span></span><span></span></div>
+        <div class="skl-h"></div>
+        <div class="skl-tiles"><span></span><span></span><span></span></div>
+        <div class="skl-rows"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="skl-cta"></div>
+      </div>
 
       <div class="ws-head">
         <button class="ws-back" id="btnBack" type="button" data-goto="1" aria-label="Back to the previous step">
@@ -398,7 +411,7 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>setTimeout(function(){if(!window.__hs){var m=document.querySelector("main");if(m)m.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});}},2500);</script>
+<script>setTimeout(function(){if(!window.__hs){var m=document.querySelector("main");if(m)m.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});document.documentElement.classList.remove("booting");}},2500);</script>
 <script src="/theme.js" defer></script>
 <script src="/nav.js" defer></script>
 <script type="module" src="/src/main.js"></script>
